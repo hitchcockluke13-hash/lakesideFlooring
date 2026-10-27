@@ -161,21 +161,8 @@
         </div>
     </section>
 
-    <!-- Service Areas -->
-    <section class="areas" id="areas">
-        <div class="container">
-            <h2>Service Areas</h2>
-            <p>Based in Taupo, working across:</p>
-            <ul class="areas-list">
-                <!-- PLACEHOLDER: Confirm exact areas with owner -->
-                <li>Taupo</li>
-                <li>Kinloch</li>
-                <li>Acacia Bay</li>
-                <li>Wairakei</li>
-                <li>Turangi</li>
-            </ul>
-        </div>
-    </section>
+    <!-- Dateline -->
+    <div class="dateline">Taupo · Kinloch · Acacia Bay · Wairakei · Turangi</div>
 
     <!-- Contact -->
     <section class="contact" id="contact">
@@ -267,6 +254,50 @@
             if (e.key === 'ArrowLeft') navigate(-1);
             if (e.key === 'ArrowRight') navigate(1);
         });
+    })();
+    </script>
+
+    <!-- Smart sticky header -->
+    <script>
+    (function() {
+        const header = document.querySelector('.site-header');
+        const SCROLL_THRESHOLD = 80;
+        let lastScrollY = 0;
+        let ticking = false;
+
+        function updateHeader() {
+            const scrollY = window.scrollY;
+
+            // Toggle compact state
+            if (scrollY > 0) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+
+            // Toggle hidden state (only after threshold)
+            if (scrollY > SCROLL_THRESHOLD) {
+                if (scrollY > lastScrollY) {
+                    // Scrolling down - hide
+                    header.classList.add('is-hidden');
+                } else {
+                    // Scrolling up - show
+                    header.classList.remove('is-hidden');
+                }
+            } else {
+                header.classList.remove('is-hidden');
+            }
+
+            lastScrollY = scrollY;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        }, { passive: true });
     })();
     </script>
 
