@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 60" preserveAspectRatio="none">
+  <!-- Horizontal chevron banner/strip pattern -->
+
+  <!-- Repeating chevron units -->
+  <!-- Unit 1 -->
+  <polygon points="40,0 40,30 0,60 0,30" fill="#5D4A3A"/>
+  <polygon points="40,0 40,30 80,60 80,30" fill="#4E3D30"/>
+  <polygon points="80,30 80,60 40,90 40,60" fill="#7A6150"/>
+  <polygon points="80,30 80,60 120,90 120,60" fill="#6B5344"/>
+
+  <!-- Unit 2 -->
+  <polygon points="120,0 120,30 80,30 80,0" fill="#6B5344"/>
+  <polygon points="120,0 120,30 160,60 160,30" fill="#7A6150"/>
+  <polygon points="160,30 160,60 120,90 120,60" fill="#5D4A3A"/>
+  <polygon points="160,30 160,60 200,90 200,60" fill="#86705C"/>
+
+  <!-- Unit 3 -->
+  <polygon points="200,0 200,30 160,30 160,0" fill="#86705C"/>
+  <polygon points="200,0 200,30 240,60 240,30" fill="#5D4A3A"/>
+  <polygon points="240,30 240,60 200,90 200,60" fill="#4E3D30"/>
+  <polygon points="240,30 240,60 280,90 280,60" fill="#7A6150"/>
+
+  <!-- Unit 4 -->
+  <polygon points="280,0 280,30 240,30 240,0" fill="#4E3D30"/>
+  <polygon points="280,0 280,30 320,60 320,30" fill="#6B5344"/>
+  <polygon points="320,30 320,60 280,90 280,60" fill="#86705C"/>
+  <polygon points="320,30 320,60 360,90 360,60" fill="#5D4A3A"/>
+
+  <!-- Unit 5 -->
+  <polygon points="360,0 360,30 320,30 320,0" fill="#7A6150"/>
+  <polygon points="360,0 360,30 400,60 400,30" fill="#86705C"/>
+  <polygon points="400,30 400,60 360,90 360,60" fill="#6B5344"/>
+  <polygon points="400,30 400,60 440,90 440,60" fill="#4E3D30"/>
+
+  <!-- Unit 6 -->
+  <polygon points="440,0 440,30 400,30 400,0" fill="#5D4A3A"/>
+  <polygon points="440,0 440,30 480,60 480,30" fill="#4E3D30"/>
+  <polygon points="480,30 480,60 440,90 440,60" fill="#7A6150"/>
+  <polygon points="480,30 480,60 520,90 520,60" fill="#6B5344"/>
+
+  <!-- Unit 7 -->
+  <polygon points="520,0 520,30 480,30 480,0" fill="#6B5344"/>
+  <polygon points="520,0 520,30 560,60 560,30" fill="#7A6150"/>
+  <polygon points="560,30 560,60 520,90 520,60" fill="#5D4A3A"/>
+  <polygon points="560,30 560,60 600,90 600,60" fill="#86705C"/>
+
+  <!-- Unit 8 -->
+  <polygon points="600,0 600,30 560,30 560,0" fill="#86705C"/>
+  <polygon points="600,0 600,30 640,60 640,30" fill="#5D4A3A"/>
+  <polygon points="640,30 640,60 600,90 600,60" fill="#4E3D30"/>
+  <polygon points="640,30 640,60 680,90 680,60" fill="#7A6150"/>
+
+  <!-- Unit 9 -->
+  <polygon points="680,0 680,30 640,30 640,0" fill="#4E3D30"/>
+  <polygon points="680,0 680,30 720,60 720,30" fill="#6B5344"/>
+  <polygon points="720,30 720,60 680,90 680,60" fill="#86705C"/>
+  <polygon points="720,30 720,60 760,90 760,60" fill="#5D4A3A"/>
+
+  <!-- Unit 10 -->
+  <polygon points="760,0 760,30 720,30 720,0" fill="#7A6150"/>
+  <polygon points="760,0 760,30 800,60 800,30" fill="#86705C"/>
+  <polygon points="800,30 800,60 760,90 760,60" fill="#6B5344"/>
+
+  <!-- Seam lines -->
+  <g stroke="#3A2D24" stroke-width="0.3" fill="none" opacity="0.15">
+    <line x1="40" y1="0" x2="40" y2="60"/>
+    <line x1="80" y1="0" x2="80" y2="60"/>
+    <line x1="120" y1="0" x2="120" y2="60"/>
+    <line x1="160" y1="0" x2="160" y2="60"/>
+    <line x1="200" y1="0" x2="200" y2="60"/>
+    <line x1="240" y1="0" x2="240" y2="60"/>
+    <line x1="280" y1="0" x2="280" y2="60"/>
+    <line x1="320" y1="0" x2="320" y2="60"/>
+    <line x1="360" y1="0" x2="360" y2="60"/>
+    <line x1="400" y1="0" x2="400" y2="60"/>
+    <line x1="440" y1="0" x2="440" y2="60"/>
+    <line x1="480" y1="0" x2="480" y2="60"/>
+    <line x1="520" y1="0" x2="520" y2="60"/>
+    <line x1="560" y1="0" x2="560" y2="60"/>
+    <line x1="600" y1="0" x2="600" y2="60"/>
+    <line x1="640" y1="0" x2="640" y2="60"/>
+    <line x1="680" y1="0" x2="680" y2="60"/>
+    <line x1="720" y1="0" x2="720" y2="60"/>
+    <line x1="760" y1="0" x2="760" y2="60"/>
+  </g>
+</svg>

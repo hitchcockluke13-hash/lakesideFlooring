@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400&amp;display=swap');
+    .logo-text {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      fill: #2D2D2D;
+      letter-spacing: 0.12em;
+    }
+  </style>
+
+  <!-- Chevron icon - scaled down -->
+  <g transform="translate(0, 0) scale(0.4)">
+    <!-- Row 1 - Center planks -->
+    <polygon points="100,10 100,30 60,50 60,30" fill="#5D4A3A"/>
+    <polygon points="100,30 100,50 60,70 60,50" fill="#6B5344"/>
+    <polygon points="100,50 100,70 60,90 60,70" fill="#7A6150"/>
+    <polygon points="100,10 100,30 140,50 140,30" fill="#4E3D30"/>
+    <polygon points="100,30 100,50 140,70 140,50" fill="#5D4A3A"/>
+    <polygon points="100,50 100,70 140,90 140,70" fill="#6B5344"/>
+
+    <!-- Row 2 -->
+    <polygon points="100,70 100,90 60,110 60,90" fill="#4E3D30"/>
+    <polygon points="100,90 100,110 60,130 60,110" fill="#86705C"/>
+    <polygon points="100,110 100,130 60,150 60,130" fill="#5D4A3A"/>
+    <polygon points="100,70 100,90 140,110 140,90" fill="#7A6150"/>
+    <polygon points="100,90 100,110 140,130 140,110" fill="#4E3D30"/>
+    <polygon points="100,110 100,130 140,150 140,130" fill="#86705C"/>
+
+    <!-- Row 3 -->
+    <polygon points="100,130 100,150 60,170 60,150" fill="#6B5344"/>
+    <polygon points="100,150 100,170 60,190 60,170" fill="#7A6150"/>
+    <polygon points="100,130 100,150 140,170 140,150" fill="#5D4A3A"/>
+    <polygon points="100,150 100,170 140,190 140,170" fill="#6B5344"/>
+
+    <!-- Far left planks -->
+    <polygon points="60,30 60,50 20,70 20,50" fill="#7A6150"/>
+    <polygon points="60,50 60,70 20,90 20,70" fill="#4E3D30"/>
+    <polygon points="60,70 60,90 20,110 20,90" fill="#86705C"/>
+    <polygon points="60,90 60,110 20,130 20,110" fill="#5D4A3A"/>
+    <polygon points="60,110 60,130 20,150 20,130" fill="#6B5344"/>
+    <polygon points="60,130 60,150 20,170 20,150" fill="#4E3D30"/>
+    <polygon points="60,150 60,170 20,190 20,170" fill="#7A6150"/>
+
+    <!-- Far right planks -->
+    <polygon points="140,30 140,50 180,70 180,50" fill="#86705C"/>
+    <polygon points="140,50 140,70 180,90 180,70" fill="#7A6150"/>
+    <polygon points="140,70 140,90 180,110 180,90" fill="#5D4A3A"/>
+    <polygon points="140,90 140,110 180,130 180,110" fill="#6B5344"/>
+    <polygon points="140,110 140,130 180,150 180,130" fill="#4E3D30"/>
+    <polygon points="140,130 140,150 180,170 180,150" fill="#86705C"/>
+    <polygon points="140,150 140,170 180,190 180,170" fill="#5D4A3A"/>
+
+    <!-- Subtle gaps -->
+    <g stroke="#3A2D24" stroke-width="0.5" fill="none" opacity="0.25">
+      <line x1="100" y1="10" x2="100" y2="190"/>
+      <line x1="60" y1="30" x2="60" y2="190"/>
+      <line x1="140" y1="30" x2="140" y2="190"/>
+      <line x1="20" y1="50" x2="20" y2="190"/>
+      <line x1="180" y1="50" x2="180" y2="190"/>
+    </g>
+  </g>
+
+  <!-- Text -->
+  <text x="90" y="32" class="logo-text">Davis</text>
+  <text x="90" y="62" class="logo-text">Flooring</text>
+</svg>

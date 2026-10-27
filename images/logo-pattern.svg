@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 38">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400&amp;display=swap');
+    .logo-text {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 18px;
+      font-weight: 400;
+      fill: #2D2D2D;
+      letter-spacing: 0.15em;
+    }
+  </style>
+
+  <!-- Two downward chevrons -->
+  <g fill="none" stroke="#5D4A3A" stroke-width="2" stroke-linecap="square">
+    <!-- First chevron (top) -->
+    <line x1="0" y1="0" x2="16" y2="16"/>
+    <line x1="32" y1="0" x2="16" y2="16"/>
+
+    <!-- Second chevron (bottom) -->
+    <line x1="0" y1="16" x2="16" y2="32"/>
+    <line x1="32" y1="16" x2="16" y2="32"/>
+  </g>
+
+  <text x="44" y="16" class="logo-text">Davis</text>
+  <text x="44" y="35" class="logo-text">Flooring</text>
+</svg>

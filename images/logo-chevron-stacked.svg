@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400&amp;display=swap');
+    .logo-text {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 20px;
+      font-weight: 400;
+      fill: #2D2D2D;
+      letter-spacing: 0.1em;
+    }
+  </style>
+
+  <!-- Centered chevron pattern -->
+  <g transform="translate(50, 0)">
+    <!-- Center V -->
+    <polygon points="50,5 50,20 30,32 30,17" fill="#5D4A3A"/>
+    <polygon points="50,20 50,35 30,47 30,32" fill="#6B5344"/>
+    <polygon points="50,35 50,50 30,62 30,47" fill="#7A6150"/>
+    <polygon points="50,50 50,65 30,77 30,62" fill="#4E3D30"/>
+
+    <polygon points="50,5 50,20 70,32 70,17" fill="#4E3D30"/>
+    <polygon points="50,20 50,35 70,47 70,32" fill="#5D4A3A"/>
+    <polygon points="50,35 50,50 70,62 70,47" fill="#6B5344"/>
+    <polygon points="50,50 50,65 70,77 70,62" fill="#7A6150"/>
+
+    <!-- Left outer -->
+    <polygon points="30,17 30,32 10,44 10,29" fill="#7A6150"/>
+    <polygon points="30,32 30,47 10,59 10,44" fill="#4E3D30"/>
+    <polygon points="30,47 30,62 10,74 10,59" fill="#86705C"/>
+    <polygon points="30,62 30,77 10,89 10,74" fill="#5D4A3A"/>
+
+    <!-- Right outer -->
+    <polygon points="70,17 70,32 90,44 90,29" fill="#86705C"/>
+    <polygon points="70,32 70,47 90,59 90,44" fill="#7A6150"/>
+    <polygon points="70,47 70,62 90,74 90,59" fill="#5D4A3A"/>
+    <polygon points="70,62 70,77 90,89 90,74" fill="#6B5344"/>
+
+    <!-- Subtle lines -->
+    <g stroke="#3A2D24" stroke-width="0.3" fill="none" opacity="0.2">
+      <line x1="50" y1="5" x2="50" y2="77"/>
+      <line x1="30" y1="17" x2="30" y2="89"/>
+      <line x1="70" y1="17" x2="70" y2="89"/>
+    </g>
+  </g>
+
+  <!-- Text centered below -->
+  <text x="100" y="120" text-anchor="middle" class="logo-text">Davis</text>
+  <text x="100" y="148" text-anchor="middle" class="logo-text">Flooring</text>
+</svg>
