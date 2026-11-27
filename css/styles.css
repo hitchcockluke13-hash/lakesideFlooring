@@ -1,7 +1,26 @@
 /* Lakeside Flooring - Styles
    Colours: eggshell bg, charcoal text, walnut accent
-   Fonts: Fraunces (display), Work Sans (body)
+   Fonts: Fraunces (display), Work Sans (body), Satoshi (logo & hero)
 */
+
+/* Satoshi - Logo & hero font */
+@font-face {
+    font-family: 'Satoshi';
+    src: url('../fonts/Satoshi-Light.woff2') format('woff2'),
+         url('../fonts/Satoshi-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('../fonts/Satoshi-Bold.woff2') format('woff2'),
+         url('../fonts/Satoshi-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 
 :root {
     /* Design tokens */
@@ -205,11 +224,12 @@ section {
 
 .site-header .nav__contact {
     padding: 10px 18px;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--brand);
+    color: var(--brand);
 }
 
 .site-header .nav__contact:hover {
-    background: var(--ink);
+    background: var(--brand);
     color: var(--paper);
 }
 
@@ -223,10 +243,10 @@ section {
 }
 
 .wordmark__name {
-    font-family: var(--font-display);
+    font-family: 'Satoshi', var(--font-display);
     font-size: 26px;
-    font-weight: 400;
-    letter-spacing: .01em;
+    font-weight: 700;
+    letter-spacing: .02em;
     color: var(--brand);
 }
 
@@ -282,7 +302,7 @@ section {
 
 .split__title {
     margin: 0;
-    font-family: var(--font-display);
+    font-family: 'Satoshi', var(--font-display);
     font-weight: 300;
     font-size: clamp(44px, 5vw, 76px);
     line-height: 1.03;
@@ -451,6 +471,33 @@ section {
     font-style: italic;
     font-size: 14px;
     letter-spacing: 0;
+}
+
+/* Skip link */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: var(--brand);
+    color: var(--paper);
+    font-weight: 500;
+    text-decoration: none;
+    z-index: 1000;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 16px;
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link {
+        transition: none;
+    }
 }
 
 /* Focus states */
@@ -669,6 +716,11 @@ a:focus-visible {
 
 .gallery-item:hover::after {
     background: rgba(0, 0, 0, 0.08);
+}
+
+.gallery-item:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
 }
 
 /* Placeholder text for missing images */
@@ -895,6 +947,7 @@ a:focus-visible {
     left: 0;
     right: 0;
     padding: var(--space-sm);
+    padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
     gap: var(--space-sm);
     background: var(--color-white);
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
@@ -1029,6 +1082,7 @@ body {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
+    overscroll-behavior: contain;
 }
 
 .lightbox.active {
@@ -1098,5 +1152,21 @@ body {
     .lightbox-close {
         top: 2rem;
         right: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox {
+        transition: none;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+        transition: none;
+    }
+
+    .gallery-item::after {
+        transition: none;
     }
 }

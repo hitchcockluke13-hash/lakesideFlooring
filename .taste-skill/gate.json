@@ -1,0 +1,60 @@
+{
+ "start": "2026-11-24T02:08:44.192Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 1,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-11-24T02:09:06.485Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "brant-index.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "timber flooring",
+  "primary": "Get a Quote",
+  "rounds": 3,
+  "start": "2026-11-24T02:08:44.192Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "ca3ab087ed75fee6",
+ "page": "brant-index.html",
+ "found": {
+  "fails": [],
+  "warns": [
+   {
+    "check": "copy-stale-year",
+    "msg": "the copyright line says 2024",
+    "fix": "write the current year (2026) (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"2024\"",
+    "exact": false
+   }
+  ],
+  "crashed": [
+   "consistency.mjs gave no report (exit 1: Error: Node 22+ is required (no built-in WebSocket in v20.19.0))",
+   "check.mjs could not run (exit 2: check: WebSocket is not defined)"
+  ],
+  "seconds": {
+   "consistency": 0,
+   "layout": 2
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 1,
+ "note": "consistency.mjs gave no report (exit 1: Error: Node 22+ is required (no built-in WebSocket in v20.19.0)); check.mjs could not run (exit 2: check: WebSocket is not defined)",
+ "at": "2026-11-24T02:09:06.486Z"
+}
