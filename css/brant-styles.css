@@ -278,15 +278,8 @@ button {
     transform-origin: right;
 }
 
-.btn--large {
-    height: 56px;
-    padding: 0 2.5rem;
-    font-size: 1rem;
-}
-
 .hero .btn--primary {
     min-width: 220px;
-    justify-content: space-between;
 }
 
 /* ============================================
@@ -403,12 +396,12 @@ button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 40px;
-    padding: 0 1.25rem;
+    height: 48px;
+    padding: 0 1.75rem;
     background: var(--color-bg-dark);
     color: var(--color-text-light);
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     letter-spacing: 0.01em;
     line-height: 1;
@@ -518,7 +511,7 @@ button {
     align-items: center;
     justify-content: center;
     height: 48px;
-    padding: 0 2rem;
+    padding: 0 1.75rem;
     background: var(--color-text-light);
     color: var(--color-bg-dark);
     font-family: var(--font-sans);
@@ -528,16 +521,17 @@ button {
     line-height: 1;
     border: 1.5px solid var(--color-text-light);
     border-radius: 3px;
-    transition: opacity var(--transition-fast);
+    transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .mobile-nav__cta:hover {
-    opacity: 0.9;
+    background: rgba(254, 255, 250, 0.9);
+    border-color: rgba(254, 255, 250, 0.9);
 }
 
-.mobile-nav a {
-    font-size: 1.5rem;
-    font-weight: 700;
+.mobile-nav__cta:focus-visible {
+    outline: 2px solid var(--color-text-light);
+    outline-offset: 3px;
 }
 
 @media (max-width: 768px) {
