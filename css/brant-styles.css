@@ -1030,7 +1030,7 @@ button {
    ============================================ */
 .contact {
     padding: var(--space-3xl) 0;
-    background: linear-gradient(140deg, #092742 0%, #163a5e 55%, #1c4875 100%);
+    background: linear-gradient(180deg, #000000 0%, #092742 100%);
     color: var(--color-text-light);
 }
 
