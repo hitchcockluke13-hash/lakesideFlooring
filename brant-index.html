@@ -96,22 +96,22 @@
                 </header>
 
                 <div class="services__grid">
-                    <div class="service-card">
+                    <div class="service-card" data-stagger>
                         <span class="service-card__num">01</span>
-                        <h3 class="service-card__title">Uplift & Removal</h3>
+                        <h3 class="service-card__title">Uplift</h3>
                         <p class="service-card__desc">Careful removal and disposal of old flooring, preparing your space for what comes next.</p>
                     </div>
-                    <div class="service-card">
+                    <div class="service-card" data-stagger>
                         <span class="service-card__num">02</span>
-                        <h3 class="service-card__title">Floor Preparation</h3>
+                        <h3 class="service-card__title">Preparation</h3>
                         <p class="service-card__desc">Subfloor levelling, moisture testing, and underlay installation for a perfect foundation.</p>
                     </div>
-                    <div class="service-card">
+                    <div class="service-card" data-stagger>
                         <span class="service-card__num">03</span>
                         <h3 class="service-card__title">Installation</h3>
                         <p class="service-card__desc">Solid timber, engineered boards, and parquet patterns — laid by hand with precision.</p>
                     </div>
-                    <div class="service-card">
+                    <div class="service-card" data-stagger>
                         <span class="service-card__num">04</span>
                         <h3 class="service-card__title">Maintenance</h3>
                         <p class="service-card__desc">Sanding, recoating, and repairs to keep your floors looking their best for years to come.</p>
@@ -399,6 +399,33 @@
             if (e.key === 'ArrowLeft') navigate(-1);
             if (e.key === 'ArrowRight') navigate(1);
         });
+    })();
+
+    // Staggered reveal (service cards)
+    (function() {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const targets = document.querySelectorAll('[data-stagger]');
+        if (!targets.length) return;
+
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            targets.forEach(el => el.classList.add('is-visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const siblings = entry.target.parentElement.querySelectorAll('[data-stagger]');
+                    siblings.forEach((el, i) => {
+                        el.style.transitionDelay = (i * 90) + 'ms';
+                        el.classList.add('is-visible');
+                    });
+                    siblings.forEach(el => obs.unobserve(el));
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+        targets.forEach(el => observer.observe(el));
     })();
 
     // Smooth scroll for anchor links
