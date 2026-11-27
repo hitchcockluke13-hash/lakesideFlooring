@@ -269,6 +269,19 @@ section {
     color: var(--brand);
 }
 
+.site-header .nav__phone {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .01em;
+}
+
+.site-header .nav__phone:hover,
+.site-header .nav__phone:focus-visible {
+    color: var(--brand);
+}
+
 .site-header .nav__contact {
     display: inline-flex;
     align-items: center;
@@ -945,6 +958,29 @@ a:focus-visible {
 .contact p {
     color: rgba(244, 241, 234, 0.85);
     margin-bottom: var(--space-md);
+}
+
+.contact__number {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(28px, 3.2vw, 40px);
+    letter-spacing: -.01em;
+    line-height: 1.1;
+    margin-bottom: var(--space-md);
+    font-variant-numeric: tabular-nums;
+}
+
+.contact__number a {
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.4);
+    padding-bottom: 2px;
+    transition: border-color .2s ease;
+}
+
+.contact__number a:hover,
+.contact__number a:focus-visible {
+    border-color: var(--paper);
 }
 
 .contact-buttons {
