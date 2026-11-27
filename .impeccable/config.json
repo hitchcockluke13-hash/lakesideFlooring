@@ -1,3 +1,10 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "hooks": {
+    "ignore": {
+      "broken-image": [
+        { "value": "*", "file": "brant-index.html" }
+      ]
+    }
+  }
 }

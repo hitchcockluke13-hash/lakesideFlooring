@@ -2,25 +2,6 @@
    LAKESIDE FLOORING - BRANT-INSPIRED STYLES
    ============================================ */
 
-/* Satoshi Font */
-@font-face {
-    font-family: 'Satoshi';
-    src: url('../fonts/Satoshi-Light.woff2') format('woff2'),
-         url('../fonts/Satoshi-Light.woff') format('woff');
-    font-weight: 300;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Satoshi';
-    src: url('../fonts/Satoshi-Bold.woff2') format('woff2'),
-         url('../fonts/Satoshi-Bold.woff') format('woff');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
 /* ============================================
    CSS CUSTOM PROPERTIES
    ============================================ */
@@ -36,7 +17,8 @@
     --color-border-light: rgba(254, 255, 250, 0.3);
 
     /* Typography */
-    --font-sans: 'Systemia', Arial, sans-serif;
+    --font-sans: 'Work Sans', system-ui, -apple-system, Arial, sans-serif;
+    --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 
     /* Spacing */
     --space-xs: 0.5rem;
@@ -76,13 +58,39 @@ html {
 
 body {
     font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 300;
+    font-size: 1.0625rem;
+    font-weight: 400;
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4.8vw, 3.25rem);
+}
+
+h3 {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1.0625rem;
+    line-height: 1.6;
 }
 
 body.nav-open {
@@ -148,8 +156,9 @@ button {
 }
 
 .section-title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.8vw, 3.25rem);
+    font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.02em;
     margin-bottom: var(--space-md);
@@ -321,8 +330,9 @@ button {
 }
 
 .logo__name {
+    font-family: var(--font-serif);
     font-size: 1.625rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: -0.01em;
 }
 
@@ -607,12 +617,11 @@ button {
 }
 
 .hero__title {
-    font-family: 'Systemia', Arial, sans-serif;
+    font-family: var(--font-serif);
     font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.05;
-    letter-spacing: 0;
-    word-spacing: 0.1em;
+    letter-spacing: -0.02em;
     margin-top: 0;
     margin-bottom: var(--space-md);
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
@@ -622,13 +631,13 @@ button {
     position: absolute;
     bottom: calc(var(--space-lg) + 6rem);
     left: var(--container-padding);
-    font-family: 'Systemia', Arial, sans-serif;
-    font-size: 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
     font-weight: 400;
-    line-height: 1.25;
-    letter-spacing: 0.01em;
+    line-height: 1.5;
+    letter-spacing: 0;
     color: rgba(254, 255, 250, 0.85);
-    max-width: 320px;
+    max-width: 420px;
 }
 
 .hero__ctas {
@@ -754,8 +763,11 @@ button {
 }
 
 .service-card__title {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
     margin-bottom: var(--space-sm);
 }
 
@@ -877,8 +889,9 @@ button {
 }
 
 .about__stat-num {
+    font-family: var(--font-serif);
     font-size: clamp(3rem, 8vw, 5rem);
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--color-accent);
