@@ -744,33 +744,22 @@ a:focus-visible {
     }
 }
 
-/* Gallery */
+/* Gallery — uniform grid */
 .gallery {
-    padding-left: var(--space-md);
-    padding-right: var(--space-md);
+    padding: var(--space-xl) var(--space-md);
 }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: var(--space-md);
-}
-
-/* Asymmetric layout: first image spans 2 rows */
-.gallery-item:first-child {
-    grid-row: span 2;
-}
-
-.gallery-item:first-child img {
-    object-position: center top;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
 }
 
 .gallery-item {
-    aspect-ratio: auto;
-    min-height: 200px;
+    aspect-ratio: 4 / 3;
+    margin: 0;
     overflow: hidden;
-    background-color: var(--color-placeholder);
+    background-color: var(--hairline);
     position: relative;
     cursor: pointer;
 }
@@ -794,19 +783,6 @@ a:focus-visible {
     outline-offset: 2px;
 }
 
-/* Placeholder text for missing images */
-.gallery-item::before {
-    content: 'Add photo';
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-placeholder-text);
-    font-size: 0.875rem;
-    z-index: 1;
-}
-
 .gallery-item img {
     width: 100%;
     height: 100%;
@@ -815,21 +791,23 @@ a:focus-visible {
     z-index: 2;
 }
 
-.gallery-item img[src*="placeholder"],
-.gallery-item img:not([src]) {
-    opacity: 0;
+@media (min-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-/* Second row - 3 equal columns */
-.gallery-row-2 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
-    margin-top: var(--space-md);
+@media (min-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-md);
+    }
 }
 
-.gallery-row-2 .gallery-item {
-    aspect-ratio: 4 / 3;
+@media (prefers-reduced-motion: reduce) {
+    .gallery-item::after {
+        transition: none;
+    }
 }
 
 /* About - Full bleed image, contained text */
@@ -1072,36 +1050,6 @@ body {
 
     .services {
         padding: var(--space-xl) var(--gutter);
-    }
-
-    .gallery {
-        padding: var(--space-xl) var(--space-md);
-    }
-
-    /* Asymmetric grid: large left, 2 stacked right, 3 below */
-    .gallery-grid {
-        grid-template-columns: 3fr 2fr;
-        grid-template-rows: 1fr 1fr;
-        gap: var(--space-md);
-        min-height: 340px;
-    }
-
-    .gallery-item:first-child {
-        grid-row: span 2;
-    }
-
-    .gallery-item {
-        min-height: auto;
-    }
-
-    /* Second row of gallery - additional images */
-    .gallery-row-2 {
-        gap: var(--space-md);
-        margin-top: var(--space-md);
-    }
-
-    .gallery-row-2 .gallery-item {
-        aspect-ratio: 3 / 2;
     }
 
     /* About: side-by-side with images on left */
