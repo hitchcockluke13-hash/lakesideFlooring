@@ -114,36 +114,59 @@ section {
 
 /* Buttons */
 .btn {
-    display: inline-block;
-    padding: 0.875rem 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 26px;
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 15px;
     font-weight: 500;
+    letter-spacing: .02em;
+    line-height: 1;
     text-decoration: none;
+    text-align: center;
     border-radius: 0;
-    transition: all 0.25s ease;
+    border: 1px solid transparent;
     cursor: pointer;
-    border: none;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
 .btn-primary {
-    background-color: var(--brand);
-    color: var(--color-white);
+    background-color: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus-visible {
     background-color: var(--brand);
+    border-color: var(--brand);
+    color: var(--paper);
 }
 
 .btn-secondary {
     background-color: transparent;
-    color: var(--brand);
-    border: 2px solid var(--brand);
+    color: var(--ink);
+    border-color: var(--ink);
 }
 
-.btn-secondary:hover {
-    background-color: var(--brand);
-    color: var(--color-white);
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
 }
 
 /* Site Header */
@@ -211,14 +234,27 @@ section {
 }
 
 .site-header .nav__contact {
+    display: inline-flex;
+    align-items: center;
     padding: 10px 18px;
-    border: 1px solid var(--brand);
-    color: var(--brand);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    transition: background-color .2s ease, color .2s ease;
 }
 
-.site-header .nav__contact:hover {
-    background: var(--brand);
+.site-header .nav__contact:hover,
+.site-header .nav__contact:focus-visible {
+    background: var(--ink);
     color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .nav__contact {
+        transition: none;
+    }
 }
 
 /* Wordmark */
@@ -319,45 +355,20 @@ section {
     margin-top: 6px;
 }
 
-/* Primary button (dark) */
-.btn--ink {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 26px;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: .02em;
-    text-decoration: none;
-    background: var(--ink);
-    color: var(--paper);
-    transition: background .2s;
+/* Button icon slide (on primary with arrow) */
+.btn-primary svg {
+    transition: transform .2s ease;
 }
 
-.btn--ink:hover {
-    background: var(--brand);
-}
-
-.btn--ink svg {
-    transition: transform .2s;
-}
-
-.btn--ink:hover svg {
+.btn-primary:hover svg,
+.btn-primary:focus-visible svg {
     transform: translateX(3px);
 }
 
-/* Underline link (on light bg) */
-.link-underline {
-    color: var(--ink);
-    font-size: 15px;
-    padding: 12px 0;
-    text-underline-offset: 6px;
-    text-decoration: underline;
-}
-
-.link-underline:hover {
-    color: var(--brand);
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary svg {
+        transition: none;
+    }
 }
 
 /* Lake strip */
@@ -881,27 +892,32 @@ a:focus-visible {
 }
 
 .contact-buttons .btn {
-    min-width: 120px;
-    text-align: center;
+    min-width: 140px;
 }
 
 .contact-buttons .btn-primary {
-    background-color: var(--color-white);
-    color: var(--brand);
+    background-color: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
 }
 
-.contact-buttons .btn-primary:hover {
-    background-color: var(--color-bg);
+.contact-buttons .btn-primary:hover,
+.contact-buttons .btn-primary:focus-visible {
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--ink);
 }
 
 .contact-buttons .btn-secondary {
-    border-color: var(--color-white);
-    color: var(--color-white);
+    background-color: transparent;
+    border-color: var(--paper);
+    color: var(--paper);
 }
 
-.contact-buttons .btn-secondary:hover {
-    background-color: var(--color-white);
-    color: var(--brand);
+.contact-buttons .btn-secondary:hover,
+.contact-buttons .btn-secondary:focus-visible {
+    background-color: var(--paper);
+    color: var(--ink);
 }
 
 /* Footer */
@@ -962,13 +978,6 @@ body {
     .split__label {
         left: 16px;
         bottom: 16px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .btn--ink,
-    .btn--ink svg {
-        transition: none;
     }
 }
 

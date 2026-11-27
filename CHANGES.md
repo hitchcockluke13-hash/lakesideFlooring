@@ -6,7 +6,8 @@ One change per line. For each one, say where it is (page or section) and what yo
 
 - [x] Fonts: unify them. Use at most two font families, one for headings and one for body text, and remove every other font. Give all h1, h2, h3 and body text consistent sizes and weights across the page.
       Note: kept Fraunces for headings and Work Sans for body. Removed Satoshi (wordmark + hero title) and Outfit (stat number) and set consistent clamp-based sizes for h1, h2, h3, body.
-- [ ] Buttons: give every button one consistent style, with the same height, padding, corner radius, font and weight, plus matching hover and focus states. Make sure every button links somewhere that works (no dead `#` links).
+- [x] Buttons: give every button one consistent style, with the same height, padding, corner radius, font and weight, plus matching hover and focus states. Make sure every button links somewhere that works (no dead `#` links).
+      Note: all `.btn` now share 48px min-height, 0 26px padding, Work Sans 15px/500/0.02em, 0 radius, matched hover + focus-visible states. Primary = ink fill, Secondary = ink border. Contact band buttons inverted for contrast. Hero "Get in touch" switched from text link to btn-secondary for consistency. Replaced `.btn--ink` with `.btn btn-primary` in HTML. Nav contact button kept as compact bordered variant. No dead `#` links.
 - [ ] Section headers: shorten all of them. Change "RECENT WORK: Projects around Taupo" to "Projects", and simplify the other headers the same way (one or two words, e.g. "Services", "About", "Contact"). Use one consistent header style in every section.
 - [ ] Transitions between sections: soften the hard cuts. Use consistent vertical spacing and gentle tonal shifts or soft gradients between section backgrounds instead of abrupt color jumps. Fade each section up gently as it scrolls into view, and turn the motion off for visitors with `prefers-reduced-motion`.
 
