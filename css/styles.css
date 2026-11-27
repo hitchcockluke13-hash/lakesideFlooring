@@ -50,8 +50,8 @@ body {
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    color: var(--ink);
+    background-color: var(--paper);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -114,6 +114,27 @@ p {
 
 p:last-child {
     margin-bottom: 0;
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .9s ease, transform .9s ease;
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 /* Layout */
@@ -528,10 +549,34 @@ a:focus-visible {
 
 /* Services - Full-bleed navy band */
 .services {
+    position: relative;
     background: var(--ink);
     color: var(--paper);
     font-family: var(--font-body);
-    padding: var(--space-lg) var(--gutter);
+    padding: var(--space-xl) var(--gutter);
+}
+
+.services::before,
+.services::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 64px;
+    pointer-events: none;
+}
+
+.services::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--paper) 0%, rgba(28,28,26,0) 100%);
+    mix-blend-mode: normal;
+    opacity: .18;
+}
+
+.services::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--paper) 0%, rgba(28,28,26,0) 100%);
+    opacity: .18;
 }
 
 .services__inner {
@@ -753,7 +798,7 @@ a:focus-visible {
 
 /* About - Full bleed image, contained text */
 .about {
-    background-color: var(--color-bg);
+    background-color: var(--paper);
 }
 
 .about-content {
@@ -857,21 +902,32 @@ a:focus-visible {
 
 /* Contact - Full-width CTA band */
 .contact {
+    position: relative;
     text-align: center;
-    background: linear-gradient(to bottom, #000000, var(--brand));
-    color: var(--color-white);
+    background: linear-gradient(135deg, var(--ink) 0%, var(--brand) 100%);
+    color: var(--paper);
+    padding: var(--space-xl) var(--gutter);
+    overflow: hidden;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 64px;
+    background: linear-gradient(to bottom, var(--paper) 0%, rgba(28,28,26,0) 100%);
+    opacity: .18;
+    pointer-events: none;
 }
 
 .contact h2 {
-    color: var(--color-white);
-}
-
-.contact h2::after {
-    background-color: var(--color-white);
+    color: var(--paper);
 }
 
 .contact p {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(244, 241, 234, 0.85);
     margin-bottom: var(--space-md);
 }
 
@@ -915,9 +971,9 @@ a:focus-visible {
 .footer {
     padding: var(--space-md) 0;
     text-align: center;
-    color: var(--color-text-light);
+    color: var(--muted);
     font-size: 0.875rem;
-    background-color: var(--color-bg);
+    background-color: var(--paper);
 }
 
 .footer__logo {
