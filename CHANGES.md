@@ -15,7 +15,8 @@ One change per line. For each one, say where it is (page or section) and what yo
 
 ## Sections (top of page to bottom)
 
-- [ ] Hero: color-grade the hero image to match the brand palette, a little warmer and more cinematic, with a dark overlay so the headline reads clearly. Do it in CSS (filters or an overlay) and don't edit the original image file.
+- [x] Hero: color-grade the hero image to match the brand palette, a little warmer and more cinematic, with a dark overlay so the headline reads clearly. Do it in CSS (filters or an overlay) and don't edit the original image file.
+      Note: pushed the CSS filter warmer (`sepia(0.14) hue-rotate(-6deg)`), darker (`brightness(0.82)`) and higher contrast; deepened the bottom-fade overlay and vignette so the species/project label reads clearly on the image. Original image file untouched.
 - [ ] "What we do" section: make every item uniform, with the same card size, icon or image style, heading length and spacing, lined up in a clean grid. Add subtle animation: cards fade in one after another on scroll and lift slightly on hover. Respect `prefers-reduced-motion`.
 - [ ] About section: change the experience line to "10+ years in the building industry".
 - [ ] Projects section: put every photo in one aligned grid with the same aspect ratio and even gaps, cropping with `object-fit: cover` so nothing stretches. Add every project photo from the folder `PHOTO-FOLDER-HERE`. Make the grid work on mobile.

@@ -461,19 +461,20 @@ section {
     background:
         linear-gradient(
             to bottom,
-            rgba(20, 40, 60, 0.12) 0%,
-            transparent 35%
+            rgba(28, 28, 26, 0.28) 0%,
+            rgba(28, 28, 26, 0.04) 35%,
+            transparent 55%
         ),
         linear-gradient(
             to top,
-            rgba(35, 25, 15, 0.30) 0%,
-            rgba(35, 25, 15, 0.12) 40%,
-            transparent 70%
+            rgba(42, 28, 14, 0.55) 0%,
+            rgba(42, 28, 14, 0.22) 45%,
+            transparent 80%
         ),
         radial-gradient(
             ellipse at center,
-            transparent 40%,
-            rgba(20, 15, 10, 0.15) 100%
+            transparent 35%,
+            rgba(20, 15, 10, 0.32) 100%
         );
 }
 
@@ -484,7 +485,7 @@ section {
     height: 100%;
     object-fit: cover;
     object-position: center 90%;
-    filter: brightness(0.88) contrast(1.10) saturate(1.12);
+    filter: brightness(0.82) contrast(1.14) saturate(1.08) sepia(0.14) hue-rotate(-6deg);
     transform: scale(1.05);
 }
 
