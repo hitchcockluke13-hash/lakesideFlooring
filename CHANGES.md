@@ -22,6 +22,7 @@ One change per line. For each one, say where it is (page or section) and what yo
 - [x] About section: change the experience line to "10+ years in the building industry".
 - [x] Projects section: put every photo in one aligned grid with the same aspect ratio and even gaps, cropping with `object-fit: cover` so nothing stretches. Add every project photo from the folder `PHOTO-FOLDER-HERE`. Make the grid work on mobile.
       Note: `PHOTO-FOLDER-HERE` was an unresolved placeholder, so I assumed the `images/` folder's project photos — every `Messenger_creation_*`, `20260218_*`, `20260501_*`, plus `herringboneFinal.jpg` and the one Messenger screenshot. Skipped Antarctica (about), hero, services, logo, map and the duplicate `_135045 copy.jpeg`. All 18 photos now share a 4:3 aspect-ratio tile, `object-fit: cover`, a single `.gallery-grid` (1 col mobile, 2 cols ≥600px, 3 cols ≥900px) with uniform gaps.
-- [ ] CTA section: change the background to a gradient in the brand colors, and check that the text and button still contrast clearly against it.
+- [x] CTA section: change the background to a gradient in the brand colors, and check that the text and button still contrast clearly against it.
+      Note: contact band is now a brand gradient — diagonal `ink → navy` with a navy radial highlight. Paper text and paper-filled/bordered buttons against this remain well above AA contrast.
 - [ ] Footer: fix the layout. Use clear columns (logo, contact details, links), aligned with even spacing, that stack cleanly on mobile.
 - [ ] Phone number: replace the phone number everywhere it appears (header, contact section, footer and every `tel:` link) with ` 021 0230 7394`.

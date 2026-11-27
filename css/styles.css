@@ -918,7 +918,9 @@ a:focus-visible {
 .contact {
     position: relative;
     text-align: center;
-    background: linear-gradient(135deg, var(--ink) 0%, var(--brand) 100%);
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(31, 59, 94, 0.55) 0%, transparent 60%),
+        linear-gradient(135deg, var(--ink) 0%, #16263b 55%, var(--brand) 100%);
     color: var(--paper);
     padding: var(--space-xl) var(--gutter);
     overflow: hidden;
