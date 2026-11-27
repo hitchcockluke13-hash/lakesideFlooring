@@ -643,21 +643,43 @@ a:focus-visible {
     color: var(--paper-2);
 }
 
-/* Services list */
+/* Services list — uniform cards */
 .services__list {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .service {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 0 20px;
-    align-items: baseline;
-    padding: 28px 0;
-    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 24px;
+    min-height: 220px;
+    background: rgba(244, 241, 234, 0.04);
+    border: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s ease, transform .7s ease, background-color .3s ease, border-color .3s ease;
+}
+
+.services.is-visible .service {
+    opacity: 1;
+    transform: none;
+}
+
+.services.is-visible .service:nth-child(1) { transition-delay: .05s; }
+.services.is-visible .service:nth-child(2) { transition-delay: .15s; }
+.services.is-visible .service:nth-child(3) { transition-delay: .25s; }
+.services.is-visible .service:nth-child(4) { transition-delay: .35s; }
+
+.service:hover {
+    background: rgba(244, 241, 234, 0.07);
+    border-color: var(--paper-2);
+    transform: translateY(-4px);
 }
 
 .service__no {
@@ -669,12 +691,13 @@ a:focus-visible {
 }
 
 .service__name {
-    margin: 0 0 8px;
+    margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(24px, 2.4vw, 34px);
-    line-height: 1.15;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.2;
     letter-spacing: -.01em;
+    color: var(--paper);
 }
 
 .service__desc {
@@ -684,7 +707,18 @@ a:focus-visible {
     color: var(--paper-2);
 }
 
-/* Services mobile: header, photo, list */
+@media (prefers-reduced-motion: reduce) {
+    .service {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .service:hover {
+        transform: none;
+    }
+}
+
+/* Services mobile */
 @media (max-width: 760px) {
     .services__inner {
         display: grid;
@@ -702,10 +736,11 @@ a:focus-visible {
     }
     .services__list {
         order: 3;
+        grid-template-columns: 1fr;
     }
     .service {
-        grid-template-columns: 40px minmax(0, 1fr);
-        padding: 22px 0;
+        padding: 24px 22px;
+        min-height: 0;
     }
 }
 
