@@ -10,11 +10,13 @@ One change per line. For each one, say where it is (page or section) and what yo
   - Note: unified `.btn`, `.btn--primary`, `.btn--secondary`, `.btn--ghost`, `.header__cta`, and `.mobile-nav__cta` to 48px height, 0 1.75rem padding, 3px radius, Inter 600, 1.5px border, matching background/border hover and `:focus-visible` outline. Dropped the `.btn--large` size variant. Rewired both logo `href="#"` links (header + footer) to `#main`.
 - [x] Section headers: shorten all of them. Change "RECENT WORK: Projects around Taupo" to "Projects", and simplify the other headers the same way (one or two words, e.g. "Services", "About", "Contact"). Use one consistent header style in every section.
   - Note: dropped every section-label eyebrow, left only a single `.section-title` per section — "Services", "Projects", "From Antarctica to Taupo" (kept per CLAUDE.md), "Contact". Services and Contact keep their intros below the title.
-- [ ] Transitions between sections: soften the hard cuts. Use consistent vertical spacing and gentle tonal shifts or soft gradients between section backgrounds instead of abrupt color jumps. Fade each section up gently as it scrolls into view, and turn the motion off for visitors with `prefers-reduced-motion`.
+- [!] Transitions between sections: soften the hard cuts. Use consistent vertical spacing and gentle tonal shifts or soft gradients between section backgrounds instead of abrupt color jumps. Fade each section up gently as it scrolls into view, and turn the motion off for visitors with `prefers-reduced-motion`.
+  - Reason: user reviewed the result in the browser and asked to skip this item.
 
 ## Sections (top of page to bottom)
 
-- [ ] Hero: color-grade the hero image to match the brand palette, a little warmer and more cinematic, with a dark overlay so the headline reads clearly. Do it in CSS (filters or an overlay) and don't edit the original image file.
+- [x] Hero: color-grade the hero image to match the brand palette, a little warmer and more cinematic, with a dark overlay so the headline reads clearly. Do it in CSS (filters or an overlay) and don't edit the original image file.
+  - Note: added `filter: saturate(1.15) contrast(1.05) sepia(0.14) brightness(0.92)` on `.hero__bg` for warmth and cinematic contrast. Replaced the flat `rgba(0,0,0,0.3)` overlay with a navy-tinted vertical gradient (0.45 → 0.15 → 0.6) so the top and bottom read as darker vignette bands and the title at the bottom stays legible. Image file untouched.
 - [ ] "What we do" section: make every item uniform, with the same card size, icon or image style, heading length and spacing, lined up in a clean grid. Add subtle animation: cards fade in one after another on scroll and lift slightly on hover. Respect `prefers-reduced-motion`.
 - [ ] About section: change the experience line to "10+ years in the building industry".
 - [ ] Projects section: put every photo in one aligned grid with the same aspect ratio and even gaps, cropping with `object-fit: cover` so nothing stretches. Add every project photo from the folder `PHOTO-FOLDER-HERE`. Make the grid work on mobile.
