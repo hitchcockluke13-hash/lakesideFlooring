@@ -3,8 +3,25 @@
   "hooks": {
     "ignore": {
       "broken-image": [
-        { "value": "*", "file": "brant-index.html" }
+        {
+          "value": "*",
+          "file": "brant-index.html"
+        }
       ]
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "brant-index.html"
+        ],
+        "createdAt": "2026-11-27T22:26:22.445Z"
+      }
+    ]
   }
 }

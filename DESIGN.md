@@ -9,33 +9,33 @@ colors:
   lake-taupo-navy: "#1F3B5E"
 typography:
   display:
-    fontFamily: "'Satoshi', var(--font-display)"
+    fontFamily: "'Roboto Slab', Georgia, serif"
     fontSize: "clamp(44px, 5vw, 76px)"
-    fontWeight: 300
-    lineHeight: 1.03
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "'Fraunces', Georgia, serif"
-    fontSize: "clamp(36px, 4.4vw, 64px)"
-    fontWeight: 300
+    fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "'Roboto Slab', Georgia, serif"
+    fontSize: "clamp(36px, 4.4vw, 64px)"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "'Fraunces', Georgia, serif"
-    fontSize: "clamp(24px, 2.4vw, 34px)"
-    fontWeight: 400
-    lineHeight: 1.15
+    fontFamily: "'Roboto Slab', Georgia, serif"
+    fontSize: "clamp(20px, 2.2vw, 28px)"
+    fontWeight: 600
+    lineHeight: 1.2
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "'Work Sans', system-ui, sans-serif"
+    fontFamily: "'Inter', system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "'Work Sans', system-ui, sans-serif"
+    fontFamily: "'Inter', system-ui, sans-serif"
     fontSize: "12px"
-    fontWeight: 500
-    letterSpacing: "0.24em"
+    fontWeight: 600
+    letterSpacing: "0.22em"
 rounded:
   none: "0"
 spacing:
@@ -77,7 +77,7 @@ Motion is subtle and purposeful. The site respects prefers-reduced-motion throug
 **Key Characteristics:**
 - Photo-led: images are the proof, displayed large and uncluttered
 - Warm minimalism: eggshell backgrounds, charcoal text, navy accent
-- Sharp typography: serif headlines meet clean sans-serif body
+- Sharp typography: slab-serif headlines meet clean sans-serif body
 - Sharp edges: no border-radius anywhere; square buttons, straight lines
 - Plain-spoken: confident language without marketing fluff
 
@@ -99,21 +99,17 @@ A restrained palette of natural warmth and lake-inspired depth. The eggshell pap
 
 ## Typography
 
-**Display Font:** Satoshi (with Fraunces fallback)
-**Headline Font:** Fraunces (with Georgia fallback)
-**Body Font:** Work Sans (with system-ui fallback)
+**Headline Font:** Roboto Slab (with Georgia fallback)
+**Body Font:** Inter (with system-ui fallback)
 
-**Character:** Satoshi brings a confident, modern weight to hero headlines—light but commanding. Fraunces adds sharp serif character to section titles, its optical sizing lending gravitas without stuffiness. Work Sans handles body copy with clean, readable geometry. Together they create hierarchy through contrast: the warmth of a serif paired with the clarity of a geometric sans.
+**Character:** Roboto Slab carries the heft of a construction stencil without the kitsch — a workmanlike slab-serif that reads sharp at any size and signals trade over gallery. Inter handles body copy with the clear, utilitarian geometry you'd expect on a plan, quote, or measurement. Together they feel built, not styled.
 
 ### Hierarchy
-- **Display** (Satoshi 300, clamp(44px–76px), line-height 1.03): Hero headlines only. The largest type on the page, used sparingly.
-- **Headline** (Fraunces 300, clamp(36px–64px), line-height 1.05): Section titles like "Recent Work" and "Done once, and done properly." Italic emphasis for key words.
-- **Title** (Fraunces 400, clamp(24px–34px), line-height 1.15): Service names and sub-headings within sections.
-- **Body** (Work Sans 400, 17px, line-height 1.6): Running text, descriptions, and paragraphs.
-- **Label** (Work Sans 500, 12px, letter-spacing 0.24em, uppercase): Section markers like "SERVICES" and "TAUPŌ, AOTEAROA". Small but prominent through tracking.
-
-### Named Rules
-**The Italic Emphasis Rule.** When a headline contains an emphasized word ("done *properly*", "working *around* the lake"), it's set in Fraunces italic. This is the only italicization; body text stays roman.
+- **Display** (Roboto Slab 600, clamp(44px–76px), line-height 1.05): Hero headline. The largest type on the page, used once.
+- **Headline** (Roboto Slab 600, clamp(36px–64px), line-height 1.1): Section titles like "Projects" and "Services".
+- **Title** (Roboto Slab 600, clamp(20px–28px), line-height 1.2): Service names and sub-headings within sections.
+- **Body** (Inter 400, 17px, line-height 1.6): Running text, descriptions, and paragraphs.
+- **Label** (Inter 600, 12px, letter-spacing 0.22em, uppercase): Section markers like "SERVICES" and "RECENT WORK". Small but prominent through tracking.
 
 ## Layout
 
