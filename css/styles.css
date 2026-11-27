@@ -1,26 +1,7 @@
 /* Lakeside Flooring - Styles
-   Colours: eggshell bg, charcoal text, walnut accent
-   Fonts: Fraunces (display), Work Sans (body), Satoshi (logo & hero)
+   Colours: eggshell bg, charcoal text, navy accent
+   Fonts: Fraunces (headings), Work Sans (body)
 */
-
-/* Satoshi - Logo & hero font */
-@font-face {
-    font-family: 'Satoshi';
-    src: url('../fonts/Satoshi-Light.woff2') format('woff2'),
-         url('../fonts/Satoshi-Light.woff') format('woff');
-    font-weight: 300;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Satoshi';
-    src: url('../fonts/Satoshi-Bold.woff2') format('woff2'),
-         url('../fonts/Satoshi-Bold.woff') format('woff');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
 
 :root {
     /* Design tokens */
@@ -83,30 +64,37 @@ img {
 /* Typography */
 h1, h2, h3 {
     font-family: var(--font-heading);
-    font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(44px, 5vw, 76px);
+    line-height: 1.03;
+    letter-spacing: -.02em;
 }
 
 h2 {
-    font-size: 1.75rem;
-    margin-bottom: calc(var(--space-md) + 8px);
-    padding-bottom: 12px;
-    position: relative;
-    display: inline-block;
+    font-weight: 300;
+    font-size: clamp(36px, 4.4vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: var(--space-md);
 }
 
-h2::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: var(--brand);
+h3 {
+    font-weight: 400;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -.01em;
 }
 
 p {
     margin-bottom: var(--space-sm);
+    font-size: 17px;
+    line-height: 1.6;
 }
 
 p:last-child {
@@ -243,10 +231,10 @@ section {
 }
 
 .wordmark__name {
-    font-family: 'Satoshi', var(--font-display);
+    font-family: var(--font-display);
     font-size: 26px;
-    font-weight: 700;
-    letter-spacing: .02em;
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--brand);
 }
 
@@ -302,7 +290,7 @@ section {
 
 .split__title {
     margin: 0;
-    font-family: 'Satoshi', var(--font-display);
+    font-family: var(--font-display);
     font-weight: 300;
     font-size: clamp(44px, 5vw, 76px);
     line-height: 1.03;
@@ -793,11 +781,12 @@ a:focus-visible {
 }
 
 .about-stat-num {
-    font-family: 'Outfit', sans-serif;
-    font-size: 4rem;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 4rem);
     font-weight: 300;
     color: var(--brand);
     line-height: 1;
+    letter-spacing: -0.02em;
 }
 
 .about-stat-label {
@@ -985,10 +974,6 @@ body {
 
 /* Desktop styles */
 @media (min-width: 768px) {
-    h2 {
-        font-size: 2.25rem;
-    }
-
     section {
         padding: var(--space-xl) 0;
     }

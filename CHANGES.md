@@ -4,7 +4,8 @@ One change per line. For each one, say where it is (page or section) and what yo
 
 ## Site-wide (do these first)
 
-- [ ] Fonts: unify them. Use at most two font families, one for headings and one for body text, and remove every other font. Give all h1, h2, h3 and body text consistent sizes and weights across the page.
+- [x] Fonts: unify them. Use at most two font families, one for headings and one for body text, and remove every other font. Give all h1, h2, h3 and body text consistent sizes and weights across the page.
+      Note: kept Fraunces for headings and Work Sans for body. Removed Satoshi (wordmark + hero title) and Outfit (stat number) and set consistent clamp-based sizes for h1, h2, h3, body.
 - [ ] Buttons: give every button one consistent style, with the same height, padding, corner radius, font and weight, plus matching hover and focus states. Make sure every button links somewhere that works (no dead `#` links).
 - [ ] Section headers: shorten all of them. Change "RECENT WORK: Projects around Taupo" to "Projects", and simplify the other headers the same way (one or two words, e.g. "Services", "About", "Contact"). Use one consistent header style in every section.
 - [ ] Transitions between sections: soften the hard cuts. Use consistent vertical spacing and gentle tonal shifts or soft gradients between section backgrounds instead of abrupt color jumps. Fade each section up gently as it scrolls into view, and turn the motion off for visitors with `prefers-reduced-motion`.
@@ -17,4 +18,4 @@ One change per line. For each one, say where it is (page or section) and what yo
 - [ ] Projects section: put every photo in one aligned grid with the same aspect ratio and even gaps, cropping with `object-fit: cover` so nothing stretches. Add every project photo from the folder `PHOTO-FOLDER-HERE`. Make the grid work on mobile.
 - [ ] CTA section: change the background to a gradient in the brand colors, and check that the text and button still contrast clearly against it.
 - [ ] Footer: fix the layout. Use clear columns (logo, contact details, links), aligned with even spacing, that stack cleanly on mobile.
-- [ ] Phone number: replace the phone number everywhere it appears (header, contact section, footer and every `tel:` link) with `NEW-NUMBER-HERE`.
+- [ ] Phone number: replace the phone number everywhere it appears (header, contact section, footer and every `tel:` link) with ` 021 0230 7394`.
