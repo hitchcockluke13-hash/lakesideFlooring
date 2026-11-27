@@ -19,7 +19,7 @@ One change per line. For each one, say where it is (page or section) and what yo
       Note: pushed the CSS filter warmer (`sepia(0.14) hue-rotate(-6deg)`), darker (`brightness(0.82)`) and higher contrast; deepened the bottom-fade overlay and vignette so the species/project label reads clearly on the image. Original image file untouched.
 - [x] "What we do" section: make every item uniform, with the same card size, icon or image style, heading length and spacing, lined up in a clean grid. Add subtle animation: cards fade in one after another on scroll and lift slightly on hover. Respect `prefers-reduced-motion`.
       Note: converted the list into a 2x2 grid of equal-height cards (min-height 220px, 28px 24px padding, hairline border, subtle paper tint). Each card uses the numeric marker as its identity instead of an icon (sticks to the no-generic-icons rule). Cards fade/stagger in via `.services.is-visible` with 100 ms steps and lift 4 px on hover. Stacks to one column on mobile. All motion disabled under `prefers-reduced-motion`.
-- [ ] About section: change the experience line to "10+ years in the building industry".
+- [x] About section: change the experience line to "10+ years in the building industry".
 - [ ] Projects section: put every photo in one aligned grid with the same aspect ratio and even gaps, cropping with `object-fit: cover` so nothing stretches. Add every project photo from the folder `PHOTO-FOLDER-HERE`. Make the grid work on mobile.
 - [ ] CTA section: change the background to a gradient in the brand colors, and check that the text and button still contrast clearly against it.
 - [ ] Footer: fix the layout. Use clear columns (logo, contact details, links), aligned with even spacing, that stack cleanly on mobile.
