@@ -2179,6 +2179,8 @@ html[data-menu-open] .mobile-nav__cta {
     visibility: hidden;
     transition: opacity var(--transition-base), visibility var(--transition-base);
     overscroll-behavior: contain;
+    /* Allow vertical pinch-zoom but let JS claim horizontal drags for swipe. */
+    touch-action: pan-y pinch-zoom;
 }
 
 .lightbox.is-open {
@@ -2190,6 +2192,19 @@ html[data-menu-open] .mobile-nav__cta {
     max-width: 90vw;
     max-height: 85vh;
     object-fit: contain;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 320ms var(--ease-out), opacity 180ms ease;
+    will-change: transform, opacity;
+}
+
+.lightbox.is-swiping .lightbox__img {
+    transition: none;
+}
+
+.lightbox.is-fading .lightbox__img {
+    opacity: 0;
 }
 
 .lightbox__close,
@@ -2198,16 +2213,36 @@ html[data-menu-open] .mobile-nav__cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
+    border: none;
+    padding: 0;
     color: white;
-    opacity: 0.7;
-    transition: opacity var(--transition-fast);
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.lightbox__close svg,
+.lightbox__nav svg {
+    width: 28px;
+    height: 28px;
 }
 
 .lightbox__close:hover,
 .lightbox__nav:hover {
-    opacity: 1;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.lightbox__nav:active {
+    transform: translateY(-50%) scale(0.94);
+}
+
+.lightbox__close:focus-visible,
+.lightbox__nav:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 .lightbox__close {
@@ -2226,6 +2261,19 @@ html[data-menu-open] .mobile-nav__cta {
 
 .lightbox__nav--next {
     right: var(--space-md);
+}
+
+@media (min-width: 768px) {
+    .lightbox__close,
+    .lightbox__nav {
+        width: 64px;
+        height: 64px;
+    }
+    .lightbox__close svg,
+    .lightbox__nav svg {
+        width: 32px;
+        height: 32px;
+    }
 }
 
 /* ============================================

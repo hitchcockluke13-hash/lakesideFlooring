@@ -445,13 +445,16 @@
         const lightboxImg = lightbox.querySelector('.lightbox__img');
         const galleryItems = document.querySelectorAll('.gallery__item');
         const images = [];
+        const cache = [];
         let currentIndex = 0;
+        let preloadedAll = false;
 
         // Collect images
         galleryItems.forEach((item, i) => {
             const img = item.querySelector('img');
             if (img) {
                 images.push({ src: img.src, alt: img.alt });
+                cache.push(null);
 
                 const openHandler = () => {
                     currentIndex = i;
@@ -468,24 +471,49 @@
             }
         });
 
-        function openLightbox() {
+        function preload(i) {
+            if (i < 0 || i >= images.length || cache[i]) return;
+            const im = new Image();
+            im.src = images[i].src;
+            cache[i] = im;
+        }
+
+        function preloadAll() {
+            if (preloadedAll) return;
+            preloadedAll = true;
+            // Current + neighbors first for instant arrow response, then the rest.
+            preload(currentIndex);
+            preload((currentIndex + 1) % images.length);
+            preload((currentIndex - 1 + images.length) % images.length);
+            const schedule = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1); };
+            schedule(() => images.forEach((_, i) => preload(i)));
+        }
+
+        function showCurrent() {
             lightboxImg.src = images[currentIndex].src;
             lightboxImg.alt = images[currentIndex].alt;
+        }
+
+        function openLightbox() {
+            showCurrent();
             lightbox.classList.add('is-open');
             lightbox.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+            preloadAll();
         }
 
         function closeLightbox() {
             lightbox.classList.remove('is-open');
             lightbox.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+            lightboxImg.style.transform = '';
         }
 
         function navigate(dir) {
             currentIndex = (currentIndex + dir + images.length) % images.length;
-            lightboxImg.src = images[currentIndex].src;
-            lightboxImg.alt = images[currentIndex].alt;
+            showCurrent();
+            // Warm the next neighbor in the direction of travel.
+            preload((currentIndex + dir + images.length) % images.length);
         }
 
         lightbox.querySelector('.lightbox__close').addEventListener('click', closeLightbox);
@@ -501,6 +529,64 @@
             if (e.key === 'ArrowLeft') navigate(-1);
             if (e.key === 'ArrowRight') navigate(1);
         });
+
+        // Swipe: pointer drag on the image. Threshold on both distance (15% of
+        // viewport) and velocity so flick gestures still land.
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let dx = 0;
+        let dragging = false;
+        let lockedAxis = null; // 'x' or 'y' once decided
+
+        function onPointerDown(e) {
+            if (e.button !== undefined && e.button !== 0) return;
+            dragging = true;
+            lockedAxis = null;
+            startX = e.clientX;
+            startY = e.clientY;
+            startTime = performance.now();
+            dx = 0;
+            lightbox.classList.add('is-swiping');
+            try { lightboxImg.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+
+        function onPointerMove(e) {
+            if (!dragging) return;
+            const mx = e.clientX - startX;
+            const my = e.clientY - startY;
+            if (!lockedAxis) {
+                if (Math.abs(mx) > 8 || Math.abs(my) > 8) {
+                    lockedAxis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+                }
+            }
+            if (lockedAxis === 'x') {
+                dx = mx;
+                lightboxImg.style.transform = 'translateX(' + dx + 'px)';
+            }
+        }
+
+        function endDrag() {
+            if (!dragging) return;
+            dragging = false;
+            lightbox.classList.remove('is-swiping');
+            lightboxImg.style.transform = '';
+            if (lockedAxis !== 'x') return;
+            const distThreshold = Math.max(40, window.innerWidth * 0.15);
+            const elapsed = performance.now() - startTime;
+            const velocity = Math.abs(dx) / Math.max(elapsed, 1); // px/ms
+            const flick = velocity > 0.5 && Math.abs(dx) > 20;
+            if (dx > distThreshold || (flick && dx > 0)) navigate(-1);
+            else if (dx < -distThreshold || (flick && dx < 0)) navigate(1);
+        }
+
+        lightboxImg.addEventListener('pointerdown', onPointerDown);
+        lightboxImg.addEventListener('pointermove', onPointerMove);
+        lightboxImg.addEventListener('pointerup', endDrag);
+        lightboxImg.addEventListener('pointercancel', endDrag);
+        lightboxImg.addEventListener('pointerleave', endDrag);
+        // Prevent native image drag on desktop.
+        lightboxImg.addEventListener('dragstart', (e) => e.preventDefault());
     })();
 
     // Staggered reveal (service cards)
