@@ -27,12 +27,12 @@ typography:
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "'Inter', system-ui, sans-serif"
+    fontFamily: "'Work Sans', system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "'Inter', system-ui, sans-serif"
+    fontFamily: "'Work Sans', system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 600
     letterSpacing: "0.22em"
@@ -100,16 +100,16 @@ A restrained palette of natural warmth and lake-inspired depth. The eggshell pap
 ## Typography
 
 **Headline Font:** Roboto Slab (with Georgia fallback)
-**Body Font:** Inter (with system-ui fallback)
+**Body Font:** Work Sans (with system-ui fallback)
 
-**Character:** Roboto Slab carries the heft of a construction stencil without the kitsch — a workmanlike slab-serif that reads sharp at any size and signals trade over gallery. Inter handles body copy with the clear, utilitarian geometry you'd expect on a plan, quote, or measurement. Together they feel built, not styled.
+**Character:** Roboto Slab carries the heft of a construction stencil without the kitsch — a workmanlike slab-serif that reads sharp at any size and signals trade over gallery. Work Sans handles body copy with the clear, utilitarian geometry you'd expect on a plan, quote, or measurement. Together they feel built, not styled.
 
 ### Hierarchy
 - **Display** (Roboto Slab 600, clamp(44px–76px), line-height 1.05): Hero headline. The largest type on the page, used once.
 - **Headline** (Roboto Slab 600, clamp(36px–64px), line-height 1.1): Section titles like "Projects" and "Services".
 - **Title** (Roboto Slab 600, clamp(20px–28px), line-height 1.2): Service names and sub-headings within sections.
-- **Body** (Inter 400, 17px, line-height 1.6): Running text, descriptions, and paragraphs.
-- **Label** (Inter 600, 12px, letter-spacing 0.22em, uppercase): Section markers like "SERVICES" and "RECENT WORK". Small but prominent through tracking.
+- **Body** (Work Sans 400, 17px, line-height 1.6): Running text, descriptions, and paragraphs.
+- **Label** (Work Sans 600, 12px, letter-spacing 0.22em, uppercase): Section markers like "SERVICES" and "RECENT WORK". Small but prominent through tracking.
 
 ## Layout
 
