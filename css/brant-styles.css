@@ -538,7 +538,7 @@ body.nav-is-ready .header__cta {
 }
 
 .nav-toggle {
-    animation: navFadeIn 240ms var(--ease-nav) 300ms both;
+    animation: navFadeIn 240ms var(--ease-nav) both;
 }
 
 /* Mobile Nav Toggle */
