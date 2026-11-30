@@ -90,32 +90,47 @@
                     <h2 class="services__title">From start to finish</h2>
                 </header>
 
-                <ol class="services__steps">
-                    <li class="services__step" data-stagger>
-                        <span class="services__step-num">1</span>
-                        <h3 class="services__step-title">Uplift</h3>
-                        <p class="services__step-desc">Careful removal and disposal of old flooring, preparing your space for what comes next.</p>
-                        <p class="services__step-outcome">A clean, clear space, ready for prep.</p>
-                    </li>
-                    <li class="services__step" data-stagger>
-                        <span class="services__step-num">2</span>
-                        <h3 class="services__step-title">Preparation</h3>
-                        <p class="services__step-desc">Subfloor levelling, moisture testing, and underlay installation for a perfect foundation.</p>
-                        <p class="services__step-outcome">A level, dry, moisture-tested base.</p>
-                    </li>
-                    <li class="services__step" data-stagger>
-                        <span class="services__step-num">3</span>
-                        <h3 class="services__step-title">Installation</h3>
-                        <p class="services__step-desc">Solid timber, engineered boards, and parquet patterns — laid by hand with precision.</p>
-                        <p class="services__step-outcome">A floor laid tight, square and true.</p>
-                    </li>
-                    <li class="services__step" data-stagger>
-                        <span class="services__step-num">4</span>
-                        <h3 class="services__step-title">Aftercare</h3>
-                        <p class="services__step-desc">Sanding, recoating, and repairs to keep your floors looking their best for years to come.</p>
-                        <p class="services__step-outcome">Floors that keep looking their best for decades.</p>
-                    </li>
-                </ol>
+                <div class="services__carousel">
+                    <ol class="services__steps">
+                        <li class="services__step" data-stagger>
+                            <span class="services__step-num">1</span>
+                            <h3 class="services__step-title">Uplift</h3>
+                            <p class="services__step-desc">Careful removal and disposal of old flooring, preparing your space for what comes next.</p>
+                            <p class="services__step-outcome">A clean, clear space, ready for prep.</p>
+                        </li>
+                        <li class="services__step" data-stagger>
+                            <span class="services__step-num">2</span>
+                            <h3 class="services__step-title">Preparation</h3>
+                            <p class="services__step-desc">Subfloor levelling, moisture testing, and underlay installation for a perfect foundation.</p>
+                            <p class="services__step-outcome">A level, dry, moisture-tested base.</p>
+                        </li>
+                        <li class="services__step" data-stagger>
+                            <span class="services__step-num">3</span>
+                            <h3 class="services__step-title">Installation</h3>
+                            <p class="services__step-desc">Solid timber, engineered boards, and parquet patterns — laid by hand with precision.</p>
+                            <p class="services__step-outcome">A floor laid tight, square and true.</p>
+                        </li>
+                        <li class="services__step" data-stagger>
+                            <span class="services__step-num">4</span>
+                            <h3 class="services__step-title">Aftercare</h3>
+                            <p class="services__step-desc">Sanding, recoating, and repairs to keep your floors looking their best for years to come.</p>
+                            <p class="services__step-outcome">Floors that keep looking their best for decades.</p>
+                        </li>
+                    </ol>
+                    <div class="services__nav" aria-label="Process navigation">
+                        <button type="button" class="services__arrow" data-dir="-1" aria-label="Previous step" disabled>
+                            <svg width="18" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+                                <path d="M19 7H2m0 0l6-6M2 7l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <span class="services__counter" aria-live="polite"><span data-current>1</span> / 4</span>
+                        <button type="button" class="services__arrow" data-dir="1" aria-label="Next step">
+                            <svg width="18" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+                                <path d="M1 7h17m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
 
                 <div class="services__handy">
                     <p class="services__handy-label">Have these handy when you call</p>
@@ -553,6 +568,104 @@
         }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
         targets.forEach(el => observer.observe(el));
+    })();
+
+    // Services carousel (mobile)
+    (function() {
+        const carousel = document.querySelector('.services__carousel');
+        if (!carousel) return;
+        const track = carousel.querySelector('.services__steps');
+        const arrows = Array.from(carousel.querySelectorAll('.services__arrow'));
+        const counter = carousel.querySelector('[data-current]');
+        const steps = Array.from(track.querySelectorAll('.services__step'));
+        if (!track || !arrows.length || !steps.length) return;
+
+        const mq = window.matchMedia('(max-width: 767px)');
+        const SWIPE_THRESHOLD = 20;
+        let currentIndex = 0;
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+        let axisLocked = null;
+
+        function offsetFor(i) {
+            const base = steps[0].offsetLeft;
+            return -(steps[i].offsetLeft - base);
+        }
+
+        function render() {
+            track.style.transform = 'translate3d(' + offsetFor(currentIndex) + 'px, 0, 0)';
+            steps.forEach((step, i) => step.classList.toggle('is-active', i === currentIndex));
+            if (counter) {
+                const counterEl = carousel.querySelector('.services__counter');
+                if (counterEl) {
+                    counterEl.classList.add('is-flipping');
+                    setTimeout(() => {
+                        counter.textContent = String(currentIndex + 1);
+                        counterEl.classList.remove('is-flipping');
+                    }, 180);
+                }
+            }
+            arrows.forEach(btn => {
+                const dir = Number(btn.dataset.dir);
+                const next = currentIndex + dir;
+                btn.disabled = next < 0 || next >= steps.length;
+            });
+        }
+
+        function goTo(i) {
+            currentIndex = Math.max(0, Math.min(steps.length - 1, i));
+            render();
+        }
+
+        function onTouchStart(e) {
+            if (!mq.matches) return;
+            const t = e.touches ? e.touches[0] : e;
+            startX = t.clientX;
+            startY = t.clientY;
+            dragging = true;
+            axisLocked = null;
+        }
+
+        function onTouchMove(e) {
+            if (!dragging) return;
+            const t = e.touches ? e.touches[0] : e;
+            const dx = t.clientX - startX;
+            const dy = t.clientY - startY;
+            if (axisLocked === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+                axisLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+            }
+            if (axisLocked === 'x' && e.cancelable) e.preventDefault();
+        }
+
+        function onTouchEnd(e) {
+            if (!dragging) return;
+            dragging = false;
+            if (axisLocked !== 'x') return;
+            const t = e.changedTouches ? e.changedTouches[0] : e;
+            const dx = t.clientX - startX;
+            if (Math.abs(dx) < SWIPE_THRESHOLD) return;
+            goTo(currentIndex + (dx < 0 ? 1 : -1));
+        }
+
+        function onResize() {
+            if (mq.matches) render();
+            else track.style.transform = '';
+        }
+
+        arrows.forEach(btn => btn.addEventListener('click', () => {
+            if (!mq.matches) return;
+            goTo(currentIndex + Number(btn.dataset.dir));
+        }));
+
+        track.addEventListener('touchstart', onTouchStart, { passive: true });
+        track.addEventListener('touchmove', onTouchMove, { passive: false });
+        track.addEventListener('touchend', onTouchEnd);
+        track.addEventListener('touchcancel', onTouchEnd);
+
+        window.addEventListener('resize', onResize);
+        mq.addEventListener('change', onResize);
+        onResize();
     })();
 
     // Smooth scroll for anchor links
