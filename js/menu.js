@@ -56,14 +56,14 @@
         body.style.width = '100%';
     }
 
-    function unlockScroll() {
+    function unlockScroll(restore) {
         const body = document.body;
         body.style.position = '';
         body.style.top = '';
         body.style.left = '';
         body.style.right = '';
         body.style.width = '';
-        window.scrollTo(0, savedScrollY);
+        if (restore !== false) window.scrollTo(0, savedScrollY);
     }
 
     function open() {
@@ -86,7 +86,7 @@
         }, delay);
     }
 
-    function close(returnFocus) {
+    function close(returnFocus, restoreScroll) {
         if (!isOpen || animating) return;
         animating = true;
         isOpen = false;
@@ -96,7 +96,7 @@
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Open menu');
         setInert(false);
-        unlockScroll();
+        unlockScroll(restoreScroll);
         if (returnFocus !== false) toggle.focus({ preventScroll: true });
         clearTimeout(closeTimer);
         const dur = reduceMotion.matches ? REDUCED_MS : CLOSE_MS;
@@ -112,9 +112,25 @@
         else open();
     });
 
+    // Panel link clicks: close the menu without restoring the saved scroll
+    // (which would clobber the anchor jump), then scroll to the target
+    // ourselves so same-page nav works regardless of handler order.
     panel.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            if (isOpen) close(false);
+        link.addEventListener('click', e => {
+            if (!isOpen) return;
+            const href = link.getAttribute('href') || '';
+            if (href.charAt(0) === '#' && href.length > 1) {
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    close(false, false);
+                    const reduce = reduceMotion.matches;
+                    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+                    return;
+                }
+            }
+            // External or non-anchor link: close normally; browser handles nav.
+            close(false);
         });
     });
 
