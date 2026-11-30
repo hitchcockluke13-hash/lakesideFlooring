@@ -47,6 +47,21 @@
 
     /* Nav animation easing */
     --ease-nav: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Shared motion tokens (intro + menu + scroll reveals).
+       --ease-out: entrances. --ease-in-out: wipes and symmetric motion. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --dur-intro-image: 1400ms;
+    --dur-intro-strip: 400ms;
+    --dur-intro-line: 700ms;
+    --dur-intro-fade: 500ms;
+    --dur-intro-nav: 400ms;
+    --intro-strip-stagger: 60ms;
+    --intro-nav-delay: 150ms;
+    --intro-line-delay: 250ms;
+    --intro-subtitle-delay: 550ms;
+    --intro-cta-delay: 650ms;
 }
 
 @media (max-width: 768px) {
@@ -499,7 +514,7 @@ body.nav-is-ready .header__cta {
     outline-offset: 3px;
 }
 
-/* Nav entrance (page load) */
+/* Nav entrance (page load). Settles ahead of the hero headline rise. */
 @keyframes navFadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -517,27 +532,27 @@ body.nav-is-ready .header__cta {
 }
 
 .logo {
-    animation: navFadeIn 240ms var(--ease-nav) both;
+    animation: navFadeSlide var(--dur-intro-nav) var(--ease-out) var(--intro-nav-delay) both;
 }
 
 .nav a {
-    animation: navFadeSlide 280ms var(--ease-nav) both;
+    animation: navFadeSlide var(--dur-intro-nav) var(--ease-out) both;
 }
 
-.nav a:nth-of-type(1) { animation-delay: 180ms; }
-.nav a:nth-of-type(2) { animation-delay: 240ms; }
-.nav a:nth-of-type(3) { animation-delay: 300ms; }
+.nav a:nth-of-type(1) { animation-delay: calc(var(--intro-nav-delay) + 60ms); }
+.nav a:nth-of-type(2) { animation-delay: calc(var(--intro-nav-delay) + 120ms); }
+.nav a:nth-of-type(3) { animation-delay: calc(var(--intro-nav-delay) + 180ms); }
 
 .header__phone {
-    animation: navFadeIn 240ms var(--ease-nav) 300ms both;
+    animation: navFadeIn var(--dur-intro-nav) var(--ease-out) calc(var(--intro-nav-delay) + 240ms) both;
 }
 
 .header__cta {
-    animation: navFadeIn 240ms var(--ease-nav) 300ms both;
+    animation: navFadeIn var(--dur-intro-nav) var(--ease-out) calc(var(--intro-nav-delay) + 240ms) both;
 }
 
 .nav-toggle {
-    animation: navFadeIn 240ms var(--ease-nav) both;
+    animation: navFadeIn var(--dur-intro-nav) var(--ease-out) var(--intro-nav-delay) both;
 }
 
 /* Mobile Nav Toggle */
@@ -581,8 +596,8 @@ body.nav-is-ready .header__cta {
 :root {
     --menu-dark: var(--color-bg-dark);
     --menu-light: var(--color-text-light);
-    --menu-ease: cubic-bezier(0.77, 0, 0.175, 1);
-    --menu-icon-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --menu-ease: var(--ease-in-out);
+    --menu-icon-ease: var(--ease-out);
     --menu-dur-open: 400ms;
     --menu-dur-close: 300ms;
     --menu-dur-close-wait: 150ms;
@@ -672,18 +687,6 @@ html[data-menu-open] .mobile-nav {
 .mobile-nav nav a:last-child {
     border-bottom: 1px solid rgba(254, 255, 250, 0.14);
 }
-.mobile-nav nav a::before {
-    content: attr(data-i-label);
-    font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    color: rgba(254, 255, 250, 0.4);
-    min-width: 2ch;
-    align-self: flex-start;
-    padding-top: 0.75rem;
-}
-
 /* Actions pinned to bottom */
 .mobile-nav__actions {
     margin-top: auto;
@@ -833,49 +836,153 @@ html[data-menu-open] .mobile-nav__cta {
     }
 }
 
-/* Hero entrance animation */
-.hero[data-enter] .hero__content {
-    animation: heroEnter 0.8s ease-out both;
+/* ============================================
+   HERO INTRO (page-load, one-shot, ~1.2s)
+   ----------------------------------------------
+   - Image is painted at 0ms; we only transform it (never opacity /
+     visibility / clip-path) so LCP is not delayed.
+   - A separate 6-strip overlay sits ABOVE the image and wipes away.
+   - Title lines are masked by overflow-clipped wrappers; inner spans
+     slide up from translateY(105%).
+   - Subtitle + CTA fade-up on a short delay.
+   - Pure CSS. Plays once on page load; no replay on menu toggle.
+   ============================================ */
+
+/* Image: slow settle from 1.08 → 1 (transform only). */
+.hero[data-enter] .hero__bg {
+    animation: heroImageSettle var(--dur-intro-image) var(--ease-out) both;
+    will-change: transform;
+    transform-origin: center;
 }
 
-.hero[data-enter] .hero__bg img {
-    animation: heroBgEnter 1.2s ease-out both;
+@keyframes heroImageSettle {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
 }
 
-.hero[data-enter] .hero__scroll {
-    animation: heroScrollEnter 0.6s ease-out 0.8s both;
+/* Floorboard wipe: six vertical strips in brand navy that slide up
+   one after another, revealing the photo. Sits above the image and
+   under .hero__content. */
+.hero__wipe {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: inherit;
 }
 
-@keyframes heroEnter {
-    from {
-        opacity: 0;
-        transform: translateY(32px);
-    }
-    to {
+.hero__wipe > span {
+    flex: 1;
+    display: block;
+    background-color: var(--color-bg-dark);
+    transform: translateY(0);
+    animation: heroWipeOut var(--dur-intro-strip) var(--ease-in-out) both;
+    will-change: transform;
+}
+
+.hero__wipe > span:nth-child(1) { animation-delay: calc(0 * var(--intro-strip-stagger)); }
+.hero__wipe > span:nth-child(2) { animation-delay: calc(1 * var(--intro-strip-stagger)); }
+.hero__wipe > span:nth-child(3) { animation-delay: calc(2 * var(--intro-strip-stagger)); }
+.hero__wipe > span:nth-child(4) { animation-delay: calc(3 * var(--intro-strip-stagger)); }
+.hero__wipe > span:nth-child(5) { animation-delay: calc(4 * var(--intro-strip-stagger)); }
+.hero__wipe > span:nth-child(6) { animation-delay: calc(5 * var(--intro-strip-stagger)); }
+
+@keyframes heroWipeOut {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-105%); }
+}
+
+/* Title: masked line reveal. Each manually wrapped line is clipped;
+   the inner span slides up from below. If a line wraps on narrow
+   screens, both wrapped rows reveal together as one unit. */
+.hero__title-line {
+    display: block;
+    overflow: hidden; /* clip fallback */
+    overflow: clip;
+}
+
+.hero__title-line > span {
+    display: block;
+    transform: translateY(105%);
+    animation: heroLineUp var(--dur-intro-line) var(--ease-out) both;
+    will-change: transform;
+}
+
+.hero__title-line:nth-child(1) > span { animation-delay: var(--intro-line-delay); }
+.hero__title-line:nth-child(2) > span { animation-delay: calc(var(--intro-line-delay) + 100ms); }
+
+@keyframes heroLineUp {
+    from { transform: translateY(105%); }
+    to   { transform: translateY(0); }
+}
+
+/* Subtitle + CTA: short fade-up, staggered. */
+.hero__subtitle {
+    animation: heroFadeUp var(--dur-intro-fade) var(--ease-out) var(--intro-subtitle-delay) both;
+    will-change: opacity, transform;
+}
+
+.hero__cta {
+    animation: heroFadeUp var(--dur-intro-fade) var(--ease-out) var(--intro-cta-delay) both;
+    will-change: opacity, transform;
+}
+
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion: skip the wipe and all transforms. Everything is
+   present from the first frame with only a brief opacity fade. */
+@media (prefers-reduced-motion: reduce) {
+    .hero[data-enter] .hero__bg,
+    .hero__title-line > span,
+    .hero__subtitle,
+    .hero__cta {
+        animation: none;
+        transform: none;
         opacity: 1;
-        transform: translateY(0);
+        will-change: auto;
     }
+    .hero__wipe { display: none; }
 }
 
-@keyframes heroBgEnter {
-    from {
-        opacity: 0;
-        transform: scale(1.05);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+/* ============================================
+   SECTION-TITLE SCROLL REVEAL
+   Subtle fade-up on first entry into view. Applied via [data-reveal]
+   to section headings only (not body copy, images, or footer).
+   Prefers scroll-driven CSS; falls back to js/reveal.js + .is-visible.
+   ============================================ */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    will-change: opacity, transform;
 }
-
-@keyframes heroScrollEnter {
-    from {
-        opacity: 0;
-        transform: translateX(-50%) translateY(16px);
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+@supports (animation-timeline: view()) {
+    [data-reveal] {
+        animation: revealIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+        transition: none;
     }
-    to {
+    [data-reveal].is-visible { transform: none; }
+}
+@keyframes revealIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
         opacity: 1;
-        transform: translateX(-50%) translateY(0);
+        transform: none;
+        animation: none;
+        transition: none;
     }
 }
 
