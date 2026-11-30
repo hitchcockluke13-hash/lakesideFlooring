@@ -719,7 +719,7 @@ body.nav-is-ready .mobile-nav__cta {
     }
 
     .header__inner {
-        padding: 0 1rem;
+        padding: 0 1.5rem;
     }
 }
 
@@ -806,7 +806,7 @@ body.nav-is-ready .mobile-nav__cta {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    filter: saturate(1.15) contrast(1.05) sepia(0.14) brightness(0.92);
+    filter: saturate(1.4) contrast(1.08) sepia(0.22) brightness(1.06) hue-rotate(-6deg);
 }
 
 .hero__bg::after {
