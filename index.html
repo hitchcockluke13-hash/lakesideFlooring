@@ -419,15 +419,32 @@
     (function() {
         const toggle = document.querySelector('.nav-toggle');
         const mobileNav = document.getElementById('mobile-nav');
+        const header = document.getElementById('header');
         const body = document.body;
+        const logo = header.querySelector('.logo');
+
+        const panelEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
+        const panelDuration = 600;
+
+        function syncHeaderToPanel() {
+            const t = `background-color ${panelDuration}ms ${panelEase}, color ${panelDuration}ms ${panelEase}`;
+            header.style.transition = t;
+            if (logo) logo.style.transition = `color ${panelDuration}ms ${panelEase}`;
+            window.setTimeout(() => {
+                header.style.transition = '';
+                if (logo) logo.style.transition = '';
+            }, panelDuration + 50);
+        }
 
         function closeMobileNav() {
+            syncHeaderToPanel();
             toggle.setAttribute('aria-expanded', 'false');
             mobileNav.classList.remove('is-open');
             body.classList.remove('nav-open');
         }
 
         toggle.addEventListener('click', () => {
+            syncHeaderToPanel();
             const isOpen = toggle.getAttribute('aria-expanded') === 'true';
             toggle.setAttribute('aria-expanded', !isOpen);
             mobileNav.classList.toggle('is-open');

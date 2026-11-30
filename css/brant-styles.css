@@ -806,7 +806,7 @@ body.nav-is-ready .mobile-nav__cta {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    filter: saturate(1.4) contrast(1.08) sepia(0.22) brightness(1.06) hue-rotate(-6deg);
+    filter: saturate(1.5) contrast(1.08) sepia(0.4) brightness(1.08) hue-rotate(-8deg);
 }
 
 .hero__bg::after {
