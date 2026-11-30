@@ -576,6 +576,7 @@
         if (!carousel) return;
         const track = carousel.querySelector('.services__steps');
         const arrows = Array.from(carousel.querySelectorAll('.services__arrow'));
+        const counterEl = carousel.querySelector('.services__counter');
         const counter = carousel.querySelector('[data-current]');
         const steps = Array.from(track.querySelectorAll('.services__step'));
         if (!track || !arrows.length || !steps.length) return;
@@ -583,10 +584,12 @@
         const mq = window.matchMedia('(max-width: 767px)');
         const SWIPE_THRESHOLD = 20;
         let currentIndex = 0;
+        let lastRenderedIndex = -1;
         let startX = 0;
         let startY = 0;
         let dragging = false;
         let axisLocked = null;
+        let flipTimer = 0;
 
         function offsetFor(i) {
             const base = steps[0].offsetLeft;
@@ -594,23 +597,27 @@
         }
 
         function render() {
+            const indexChanged = currentIndex !== lastRenderedIndex;
             track.style.transform = 'translate3d(' + offsetFor(currentIndex) + 'px, 0, 0)';
             steps.forEach((step, i) => step.classList.toggle('is-active', i === currentIndex));
-            if (counter) {
-                const counterEl = carousel.querySelector('.services__counter');
-                if (counterEl) {
-                    counterEl.classList.add('is-flipping');
-                    setTimeout(() => {
-                        counter.textContent = String(currentIndex + 1);
-                        counterEl.classList.remove('is-flipping');
-                    }, 180);
-                }
-            }
             arrows.forEach(btn => {
                 const dir = Number(btn.dataset.dir);
                 const next = currentIndex + dir;
                 btn.disabled = next < 0 || next >= steps.length;
             });
+            if (counter) {
+                if (indexChanged && lastRenderedIndex !== -1 && counterEl) {
+                    clearTimeout(flipTimer);
+                    counterEl.classList.add('is-flipping');
+                    flipTimer = setTimeout(() => {
+                        counter.textContent = String(currentIndex + 1);
+                        counterEl.classList.remove('is-flipping');
+                    }, 180);
+                } else {
+                    counter.textContent = String(currentIndex + 1);
+                }
+            }
+            lastRenderedIndex = currentIndex;
         }
 
         function goTo(i) {
