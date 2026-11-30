@@ -883,23 +883,26 @@ html[data-menu-open] .mobile-nav__cta {
     to   { transform: translateY(0); }
 }
 
-/* Rotating last word: build → renovation → Home.
-   "Home" is the only real text. "build" and "renovation" come from
+/* Rotating last word: Build → Renovation → Home.
+   "Home" is the only real text. "Build" and "Renovation" come from
    pseudo-elements with alt-text syntax, so Google and screen readers
-   see only "Home". The line's existing overflow:clip masks vertical
-   travel; the rotator extends horizontally for the longer word. */
+   see only "Home". Each word sits on a face of an invisible cube
+   that rolls forward (top face comes down to front) across two
+   switches. */
 .hero__rotator {
     position: relative;
     display: inline-block;
     vertical-align: baseline;
+    perspective: 1200px;
+    transform-style: preserve-3d;
 }
 
 .hero__rotator-word {
     display: inline-block;
-    opacity: 0;
-    transform: translateY(100%);
-    animation: rotatorEnter 350ms var(--ease-out) 2250ms forwards;
-    will-change: transform, opacity;
+    transform: rotateX(-180deg) translateZ(0.5em);
+    backface-visibility: hidden;
+    animation: rotatorHomeRoll 350ms var(--ease-in-out) 3400ms forwards;
+    will-change: transform;
 }
 
 .hero__rotator::before,
@@ -911,31 +914,42 @@ html[data-menu-open] .mobile-nav__cta {
     font: inherit;
     color: inherit;
     letter-spacing: inherit;
-    will-change: transform, opacity;
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
 .hero__rotator::before {
-    content: "build" / "";
-    animation: rotatorExit 300ms var(--ease-in-out) 1350ms forwards;
+    content: "Build" / "";
+    transform: rotateX(0deg) translateZ(0.5em);
+    animation: rotatorBuildRoll 300ms var(--ease-in-out) 2350ms forwards;
 }
 
 .hero__rotator::after {
-    content: "renovation" / "";
-    opacity: 0;
-    transform: translateY(100%);
+    content: "Renovation" / "";
+    transform: rotateX(-90deg) translateZ(0.5em);
     animation:
-        rotatorEnter 300ms var(--ease-out) 1350ms forwards,
-        rotatorExit 350ms var(--ease-in-out) 2250ms forwards;
+        rotatorRenoRollIn 300ms var(--ease-in-out) 2350ms forwards,
+        rotatorRenoRollOut 350ms var(--ease-in-out) 3400ms forwards;
 }
 
-@keyframes rotatorEnter {
-    from { transform: translateY(100%); opacity: 0; }
-    to   { transform: translateY(0); opacity: 1; }
+@keyframes rotatorBuildRoll {
+    from { transform: rotateX(0deg) translateZ(0.5em); }
+    to   { transform: rotateX(90deg) translateZ(0.5em); }
 }
 
-@keyframes rotatorExit {
-    from { transform: translateY(0); opacity: 1; }
-    to   { transform: translateY(-100%); opacity: 0; }
+@keyframes rotatorRenoRollIn {
+    from { transform: rotateX(-90deg) translateZ(0.5em); }
+    to   { transform: rotateX(0deg) translateZ(0.5em); }
+}
+
+@keyframes rotatorRenoRollOut {
+    from { transform: rotateX(0deg) translateZ(0.5em); }
+    to   { transform: rotateX(90deg) translateZ(0.5em); }
+}
+
+@keyframes rotatorHomeRoll {
+    from { transform: rotateX(-90deg) translateZ(0.5em); }
+    to   { transform: rotateX(0deg) translateZ(0.5em); }
 }
 
 /* Subtitle + CTA: short fade-up, staggered. */
