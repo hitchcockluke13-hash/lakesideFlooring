@@ -106,10 +106,6 @@ p {
     line-height: 1.6;
 }
 
-body.nav-open {
-    overflow: hidden;
-}
-
 img {
     max-width: 100%;
     height: auto;
@@ -350,7 +346,10 @@ body.nav-is-ready .mobile-nav__phone {
 }
 
 body.nav-is-ready .nav-toggle span {
-    transition: background-color var(--nav-fade), transform 250ms var(--ease-nav);
+    transition:
+        background-color var(--nav-fade),
+        transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -572,130 +571,213 @@ body.nav-is-ready .header__cta {
 }
 
 /* Mobile Navigation Overlay */
+/* ============================================
+   MOBILE MENU
+   Single state: html[data-menu-open]. html[data-menu-closing] is a brief
+   JS-applied flag so close timing is independent of scroll-driven fades.
+   One attribute drives nav colour, burger→X morph, and panel reveal —
+   all sharing the same duration and easing so they land together.
+   ============================================ */
+:root {
+    --menu-dark: var(--color-bg-dark);
+    --menu-light: var(--color-text-light);
+    --menu-ease: cubic-bezier(0.77, 0, 0.175, 1);
+    --menu-icon-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --menu-dur-open: 400ms;
+    --menu-dur-close: 300ms;
+    --menu-dur-close-wait: 150ms;
+    --menu-dur-icon: 250ms;
+    --menu-link-stagger: 50ms;
+    --menu-link-start: 150ms;
+}
+
+html[data-menu-open] {
+    overflow: hidden;
+}
+
+/* Header: dark fill on open, scroll-fade stays owned by its own rules
+   (which don't include data-menu-open/closing) so we only intercept the
+   transition timing during a menu action. */
+html[data-menu-open] .header,
+html[data-menu-closing] .header {
+    transition:
+        background-color var(--menu-dur-open) var(--menu-ease),
+        color var(--menu-dur-open) var(--menu-ease);
+}
+html[data-menu-closing] .header {
+    transition-duration: var(--menu-dur-close);
+    transition-delay: var(--menu-dur-close-wait);
+}
+html[data-menu-open] .header {
+    background-color: var(--menu-dark);
+    color: var(--menu-light);
+}
+html[data-menu-open] .logo {
+    color: var(--menu-light);
+}
+html[data-menu-open] .nav-toggle span {
+    background-color: var(--menu-light);
+}
+
+/* Panel */
 .mobile-nav {
     position: fixed;
     top: var(--header-height);
     left: 0;
     right: 0;
-    bottom: 0;
-    background-color: var(--color-bg);
+    height: calc(100dvh - var(--header-height));
+    background-color: var(--menu-dark);
+    color: var(--menu-light);
     z-index: 999;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3rem;
+    padding: clamp(24px, 4vh, 40px) var(--container-padding)
+            calc(env(safe-area-inset-bottom, 0px) + 32px);
     clip-path: inset(0 0 100% 0);
     visibility: hidden;
-    transition: clip-path 600ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 600ms;
-}
-
-body.nav-is-ready .mobile-nav {
     transition:
-        clip-path 600ms cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 0s linear 600ms;
+        clip-path var(--menu-dur-close) var(--menu-ease) var(--menu-dur-close-wait),
+        visibility 0s linear calc(var(--menu-dur-close) + var(--menu-dur-close-wait));
 }
-
-body.nav-open .header {
-    background-color: var(--color-bg);
-}
-
-body.nav-open .logo {
-    color: var(--brand-blue);
-}
-
-body.nav-is-ready .mobile-nav__cta {
-    transition:
-        background-color var(--nav-fade),
-        color var(--nav-fade),
-        border-color var(--nav-fade),
-        opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.mobile-nav.is-open {
+html[data-menu-open] .mobile-nav {
     clip-path: inset(0 0 0 0);
     visibility: visible;
-    transition: clip-path 600ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+    transition:
+        clip-path var(--menu-dur-open) var(--menu-ease),
+        visibility 0s linear 0s;
 }
 
+/* Nav list */
 .mobile-nav nav {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
+    align-items: stretch;
+    gap: 0;
 }
-
-.mobile-nav nav a,
-.mobile-nav__phone,
-.mobile-nav__cta {
-    opacity: 0;
-    transform: translateY(-28px);
-    transition: opacity 160ms var(--ease-nav), transform 160ms var(--ease-nav);
-}
-
-.mobile-nav.is-open nav a,
-.mobile-nav.is-open .mobile-nav__phone,
-.mobile-nav.is-open .mobile-nav__cta {
-    opacity: 1;
-    transform: translateY(0);
-    transition:
-        opacity 420ms cubic-bezier(0.33, 1, 0.68, 1),
-        transform 560ms cubic-bezier(0.34, 1.35, 0.64, 1);
-}
-
-.mobile-nav.is-open nav a:nth-child(1) { transition-delay: 160ms; }
-.mobile-nav.is-open nav a:nth-child(2) { transition-delay: 210ms; }
-.mobile-nav.is-open nav a:nth-child(3) { transition-delay: 260ms; }
-.mobile-nav.is-open nav a:nth-child(4) { transition-delay: 310ms; }
-.mobile-nav.is-open .mobile-nav__phone { transition-delay: 360ms; }
-.mobile-nav.is-open .mobile-nav__cta { transition-delay: 410ms; }
-
 .mobile-nav nav a {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--color-text);
-}
-
-.mobile-nav__actions {
+    position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
     gap: 1.25rem;
+    min-height: 56px;
+    padding: 12px 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--menu-light);
+    border-top: 1px solid rgba(254, 255, 250, 0.14);
 }
-
-.mobile-nav__phone {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.125rem;
+.mobile-nav nav a:last-child {
+    border-bottom: 1px solid rgba(254, 255, 250, 0.14);
+}
+.mobile-nav nav a::before {
+    content: attr(data-i-label);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
     font-weight: 500;
-    color: var(--color-text);
+    letter-spacing: 0.2em;
+    color: rgba(254, 255, 250, 0.4);
+    min-width: 2ch;
+    align-self: flex-start;
+    padding-top: 0.75rem;
 }
 
+/* Actions pinned to bottom */
+.mobile-nav__actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding-top: 2.5rem;
+}
+.mobile-nav__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--menu-light);
+    opacity: 0.85;
+}
 .mobile-nav__cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 48px;
+    min-height: 56px;
     padding: 0 1.75rem;
-    background-color: var(--brand-blue);
-    color: var(--color-text-light);
+    background-color: var(--menu-light);
+    color: var(--menu-dark);
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     line-height: 1;
-    border: 1.5px solid var(--brand-blue);
-    border-radius: 3px;
+    border: 0;
 }
-
-.mobile-nav__cta:hover {
-    opacity: 0.88;
-}
-
 .mobile-nav__cta:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--menu-light);
     outline-offset: 3px;
+}
+
+/* Link reveal: default (close) transition is fast + simultaneous.
+   Open-state transition is longer + staggered via --i. */
+.mobile-nav nav a,
+.mobile-nav__phone,
+.mobile-nav__cta {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 150ms linear,
+        transform 150ms linear;
+}
+html[data-menu-open] .mobile-nav nav a,
+html[data-menu-open] .mobile-nav__phone,
+html[data-menu-open] .mobile-nav__cta {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 320ms var(--menu-ease) calc(var(--menu-link-start) + var(--i, 0) * var(--menu-link-stagger)),
+        transform 320ms var(--menu-ease) calc(var(--menu-link-start) + var(--i, 0) * var(--menu-link-stagger));
+}
+
+/* Reduced motion: simple fade, no wipe, no stagger */
+@media (prefers-reduced-motion: reduce) {
+    .mobile-nav,
+    html[data-menu-open] .mobile-nav {
+        clip-path: none;
+        opacity: 0;
+        transition: opacity 150ms linear, visibility 0s linear 150ms;
+    }
+    html[data-menu-open] .mobile-nav {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 150ms linear, visibility 0s linear 0s;
+    }
+    .mobile-nav nav a,
+    .mobile-nav__phone,
+    .mobile-nav__cta,
+    html[data-menu-open] .mobile-nav nav a,
+    html[data-menu-open] .mobile-nav__phone,
+    html[data-menu-open] .mobile-nav__cta {
+        transform: none;
+        transition: opacity 150ms linear;
+        transition-delay: 0s;
+    }
+    html[data-menu-open] .header,
+    html[data-menu-closing] .header {
+        transition: background-color 150ms linear, color 150ms linear;
+        transition-delay: 0s;
+    }
+    .nav-toggle span {
+        transition: background-color var(--nav-fade);
+    }
 }
 
 @media (max-width: 768px) {
