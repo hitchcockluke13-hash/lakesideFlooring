@@ -865,7 +865,6 @@ html[data-menu-open] .mobile-nav__cta {
     display: block;
     overflow: hidden; /* clip fallback */
     overflow: clip;
-    padding-bottom: 0.15em;
 }
 
 .hero__title-line > span {
@@ -901,7 +900,7 @@ html[data-menu-open] .mobile-nav__cta {
     display: inline-block;
     transform: rotateX(-180deg) translateZ(0.5em);
     backface-visibility: hidden;
-    animation: rotatorHomeRoll 350ms var(--ease-in-out) 3400ms forwards;
+    animation: rotatorHomeRoll 350ms var(--ease-in-out) 2900ms forwards;
     will-change: transform;
 }
 
@@ -921,15 +920,15 @@ html[data-menu-open] .mobile-nav__cta {
 .hero__rotator::before {
     content: "Build" / "";
     transform: rotateX(0deg) translateZ(0.5em);
-    animation: rotatorBuildRoll 300ms var(--ease-in-out) 2350ms forwards;
+    animation: rotatorBuildRoll 300ms var(--ease-in-out) 1850ms forwards;
 }
 
 .hero__rotator::after {
     content: "Renovation" / "";
     transform: rotateX(-90deg) translateZ(0.5em);
     animation:
-        rotatorRenoRollIn 300ms var(--ease-in-out) 2350ms forwards,
-        rotatorRenoRollOut 350ms var(--ease-in-out) 3400ms forwards;
+        rotatorRenoRollIn 300ms var(--ease-in-out) 1850ms forwards,
+        rotatorRenoRollOut 350ms var(--ease-in-out) 2900ms forwards;
 }
 
 @keyframes rotatorBuildRoll {
@@ -1143,7 +1142,7 @@ html[data-menu-open] .mobile-nav__cta {
     font-family: var(--font-serif);
     font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 600;
-    line-height: 1.05;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     margin-top: -30px;
     margin-bottom: 1rem;
