@@ -79,7 +79,6 @@ If an item can't be done (it needs an image, copy, a phone number or anything el
 If an item in `CHANGES.md` conflicts with the brand rules above, the item wins, but keep it as close to the brand as you can and note the conflict.
 
 ## Don't
-- Don't push to GitHub or deploy. I review and push myself.
 - Don't delete pages or files unless an item asks for it.
 - Don't add npm packages unless an item needs one. If you add one, say so in the note.
 - Don't change anything that isn't on the list. No refactors on the side.
