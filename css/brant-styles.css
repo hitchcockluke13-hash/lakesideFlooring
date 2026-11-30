@@ -53,13 +53,11 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --dur-intro-image: 1400ms;
-    --dur-intro-strip: 400ms;
     --dur-intro-line: 700ms;
     --dur-intro-fade: 500ms;
     --dur-intro-nav: 400ms;
-    --intro-strip-stagger: 60ms;
     --intro-nav-delay: 150ms;
-    --intro-line-delay: 250ms;
+    --intro-line-delay: 150ms;
     --intro-subtitle-delay: 550ms;
     --intro-cta-delay: 650ms;
 }
@@ -837,14 +835,14 @@ html[data-menu-open] .mobile-nav__cta {
 }
 
 /* ============================================
-   HERO INTRO (page-load, one-shot, ~1.2s)
+   HERO INTRO (page-load, one-shot)
    ----------------------------------------------
    - Image is painted at 0ms; we only transform it (never opacity /
      visibility / clip-path) so LCP is not delayed.
-   - A separate 6-strip overlay sits ABOVE the image and wipes away.
    - Title lines are masked by overflow-clipped wrappers; inner spans
      slide up from translateY(105%).
    - Subtitle + CTA fade-up on a short delay.
+   - Last word of line 2 cycles once: build → renovation → Home.
    - Pure CSS. Plays once on page load; no replay on menu toggle.
    ============================================ */
 
@@ -860,39 +858,6 @@ html[data-menu-open] .mobile-nav__cta {
     to { transform: scale(1); }
 }
 
-/* Floorboard wipe: six vertical strips in brand navy that slide up
-   one after another, revealing the photo. Sits above the image and
-   under .hero__content. */
-.hero__wipe {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    pointer-events: none;
-    overflow: hidden;
-    border-radius: inherit;
-}
-
-.hero__wipe > span {
-    flex: 1;
-    display: block;
-    background-color: var(--color-bg-dark);
-    transform: translateY(0);
-    animation: heroWipeOut var(--dur-intro-strip) var(--ease-in-out) both;
-    will-change: transform;
-}
-
-.hero__wipe > span:nth-child(1) { animation-delay: calc(0 * var(--intro-strip-stagger)); }
-.hero__wipe > span:nth-child(2) { animation-delay: calc(1 * var(--intro-strip-stagger)); }
-.hero__wipe > span:nth-child(3) { animation-delay: calc(2 * var(--intro-strip-stagger)); }
-.hero__wipe > span:nth-child(4) { animation-delay: calc(3 * var(--intro-strip-stagger)); }
-.hero__wipe > span:nth-child(5) { animation-delay: calc(4 * var(--intro-strip-stagger)); }
-.hero__wipe > span:nth-child(6) { animation-delay: calc(5 * var(--intro-strip-stagger)); }
-
-@keyframes heroWipeOut {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-105%); }
-}
-
 /* Title: masked line reveal. Each manually wrapped line is clipped;
    the inner span slides up from below. If a line wraps on narrow
    screens, both wrapped rows reveal together as one unit. */
@@ -900,6 +865,7 @@ html[data-menu-open] .mobile-nav__cta {
     display: block;
     overflow: hidden; /* clip fallback */
     overflow: clip;
+    padding-bottom: 0.15em;
 }
 
 .hero__title-line > span {
@@ -915,6 +881,61 @@ html[data-menu-open] .mobile-nav__cta {
 @keyframes heroLineUp {
     from { transform: translateY(105%); }
     to   { transform: translateY(0); }
+}
+
+/* Rotating last word: build → renovation → Home.
+   "Home" is the only real text. "build" and "renovation" come from
+   pseudo-elements with alt-text syntax, so Google and screen readers
+   see only "Home". The line's existing overflow:clip masks vertical
+   travel; the rotator extends horizontally for the longer word. */
+.hero__rotator {
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+}
+
+.hero__rotator-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100%);
+    animation: rotatorEnter 350ms var(--ease-out) 2250ms forwards;
+    will-change: transform, opacity;
+}
+
+.hero__rotator::before,
+.hero__rotator::after {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    will-change: transform, opacity;
+}
+
+.hero__rotator::before {
+    content: "build" / "";
+    animation: rotatorExit 300ms var(--ease-in-out) 1350ms forwards;
+}
+
+.hero__rotator::after {
+    content: "renovation" / "";
+    opacity: 0;
+    transform: translateY(100%);
+    animation:
+        rotatorEnter 300ms var(--ease-out) 1350ms forwards,
+        rotatorExit 350ms var(--ease-in-out) 2250ms forwards;
+}
+
+@keyframes rotatorEnter {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rotatorExit {
+    from { transform: translateY(0); opacity: 1; }
+    to   { transform: translateY(-100%); opacity: 0; }
 }
 
 /* Subtitle + CTA: short fade-up, staggered. */
@@ -933,19 +954,23 @@ html[data-menu-open] .mobile-nav__cta {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Reduced motion: skip the wipe and all transforms. Everything is
-   present from the first frame with only a brief opacity fade. */
+/* Reduced motion: skip all transforms. Everything is present from
+   the first frame; the rotating word jumps straight to "Home". */
 @media (prefers-reduced-motion: reduce) {
     .hero[data-enter] .hero__bg,
     .hero__title-line > span,
     .hero__subtitle,
-    .hero__cta {
+    .hero__cta,
+    .hero__rotator-word {
         animation: none;
         transform: none;
         opacity: 1;
         will-change: auto;
     }
-    .hero__wipe { display: none; }
+    .hero__rotator::before,
+    .hero__rotator::after {
+        display: none;
+    }
 }
 
 /* ============================================
@@ -1106,7 +1131,7 @@ html[data-menu-open] .mobile-nav__cta {
     font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    margin-top: 0;
+    margin-top: -30px;
     margin-bottom: 1rem;
 }
 

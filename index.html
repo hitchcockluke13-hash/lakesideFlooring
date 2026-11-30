@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Lakeside Flooring | Timber Floors in Taupō</title>
-    <meta name="description" content="Premium timber flooring in Taupō and surrounds. New builds, renovations, and holiday homes. Timber floors, laid properly.">
+    <title>Lakeside Flooring | Timber Floors in Taupo</title>
+    <meta name="description" content="Premium timber flooring in Taupo and surrounds. New builds, renovations, and holiday homes. Timber floors, laid properly.">
     <meta name="page-type" content="service">
     <meta name="site-kind" content="other">
     <meta name="theme-color" content="#EDE0D4">
@@ -74,19 +74,16 @@
             <section class="hero hero--fullbleed" data-enter data-nav-bg="transparent" data-nav-theme="hero">
                 <div class="hero__bg">
                     <img src="images/closeup.jpeg"
-                         alt="Timber flooring installation in Taupō"
+                         alt="Timber flooring installation in Taupo"
                          width="2400" height="1792"
                          fetchpriority="high">
-                </div>
-                <div class="hero__wipe" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
                 <div class="hero__content">
                     <h1 class="hero__title">
                         <span class="hero__title-line"><span>The Foundation of</span></span>
-                        <span class="hero__title-line"><span>Every Great Taupō Home</span></span>
+                        <span class="hero__title-line"><span>Every Great Taupō <span class="hero__rotator"><span class="hero__rotator-word">Home</span></span></span></span>
                     </h1>
-                    <p class="hero__subtitle">High-end timber floors with clear pricing and full confidence from first measure to final coat.</p>
+                    <p class="hero__subtitle">High-end timber floors with clear<br>pricing and full confidence from<br>first measure to final coat.</p>
                     <a href="#contact" class="hero__cta">Request a Quote</a>
                 </div>
             </section>
@@ -214,7 +211,7 @@
                         <span class="about__stat-label">years in the construction industry</span>
                     </div>
                     <div class="about__text">
-                        <p>I'm Bailey. After finishing my flooring qualification in Taupō, I moved to Central Otago to lay high-end timber floors in some of New Zealand's most luxurious homes and commercial builds.</p>
+                        <p>I'm Bailey. After finishing my flooring qualification in Taupo, I moved to Central Otago to lay high-end timber floors in some of New Zealand's most luxurious homes and commercial builds.</p>
                         <p>I then spent six months as a contract flooring installer at McMurdo Station, the main US base in Antarctica. Working at the bottom of the world reinforced my problem-solving, patience under pressure, and commitment to long-lasting quality. Today, I apply the same care to every floor I install, helping clients create durable, beautiful spaces they can enjoy for years to come.</p>
                     </div>
                 </div>
@@ -537,9 +534,14 @@
         let startTime = 0;
         let dx = 0;
         let dragging = false;
+        let committing = false;
         let lockedAxis = null; // 'x' or 'y' once decided
+        const SWIPE_EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+        const SWIPE_OUT_MS = 240;
+        const SWIPE_IN_MS = 280;
 
         function onPointerDown(e) {
+            if (committing) return;
             if (e.button !== undefined && e.button !== 0) return;
             dragging = true;
             lockedAxis = null;
