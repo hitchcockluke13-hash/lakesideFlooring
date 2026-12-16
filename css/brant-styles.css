@@ -3,6 +3,52 @@
    ============================================ */
 
 /* ============================================
+   LOCAL FONTS - Inter Tight (sitewide)
+   ============================================ */
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('../fonts/InterTight-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('../fonts/InterTight-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('../fonts/InterTight-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('../fonts/InterTight-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('../fonts/InterTight-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter Tight';
+    src: url('../fonts/InterTight-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================
    CSS CUSTOM PROPERTIES
    ============================================ */
 :root {
@@ -18,8 +64,8 @@
     --brand-blue: #1E5FA8;
 
     /* Typography */
-    --font-sans: 'Work Sans', system-ui, -apple-system, Arial, sans-serif;
-    --font-serif: 'Roboto Slab', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter Tight', system-ui, -apple-system, Arial, sans-serif;
+    --font-serif: 'Inter Tight', system-ui, -apple-system, Arial, sans-serif;
 
     /* Spacing */
     --space-xs: 0.5rem;
@@ -325,8 +371,8 @@ body[data-nav-theme="dark"] {
     --nav-btn-bg-hover: #EFEFEA;
 }
 
-/* Hero: nav text goes white against the timber photo, but keep the CTA
-   brand-blue so it reads as a primary action from the first view. */
+/* Hero: nav sits over a dark top gradient on the photo, so logo/links/phone
+   are off-white here. Other sections (light/dark themes) are unchanged. */
 body[data-nav-theme="hero"] {
     --nav-fg: #FEFFFA;
 }
@@ -819,13 +865,41 @@ html[data-menu-open] .mobile-nav__cta {
     isolation: isolate;
     min-height: 100vh;
     min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding: calc(var(--header-height) + var(--space-xl)) 0 var(--space-lg);
+    display: block;
+    padding: 0;
     overflow: hidden;
     border-radius: 0 0 24px 24px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.4) 30%,
+        rgba(0, 0, 0, 0) 60%
+    );
+    pointer-events: none;
+}
+
+/* Top gradient behind the nav. Sits above the photo and below the
+   title/CTA (which live at z-index: 1). The fixed header is z-index:
+   1000, so this gradient is behind it. */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.4) 15%,
+        rgba(0, 0, 0, 0) 35%
+    );
+    pointer-events: none;
 }
 
 @media (max-width: 768px) {
@@ -865,6 +939,7 @@ html[data-menu-open] .mobile-nav__cta {
     display: block;
     overflow: hidden; /* clip fallback */
     overflow: clip;
+    overflow-clip-margin: 0.2em;
 }
 
 .hero__title-line > span {
@@ -1029,85 +1104,56 @@ html[data-menu-open] .mobile-nav__cta {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: url('../images/closeup.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    filter: saturate(1.5) contrast(1.08) sepia(0.4) brightness(1.08) hue-rotate(-8deg);
-}
-
-.hero__bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(
-            to top,
-            rgba(9, 39, 66, 0.40) 0%,
-            rgba(9, 39, 66, 0) 50%
-        ),
-        linear-gradient(
-            to right,
-            rgba(9, 39, 66, 0.65) 0%,
-            rgba(9, 39, 66, 0.30) 45%,
-            rgba(9, 39, 66, 0) 75%
-        );
-}
-
-@media (max-width: 768px) {
-    .hero__bg::after {
-        background: rgba(9, 39, 66, 0.45);
-    }
 }
 
 .hero__bg img {
-    display: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 85%;
 }
 
 
 
 /* Hero Content */
 .hero__content {
-    width: 100%;
-    max-width: calc(var(--container-max) + 2 * var(--container-padding));
-    padding-left: var(--container-padding);
-    padding-right: var(--container-padding);
+    position: absolute;
+    top: 76%;
+    left: 4.5vw;
+    transform: translateY(-50%);
+    z-index: 1;
+    color: #23211E;
     text-align: left;
-    color: var(--color-text-light);
-    margin-top: auto;
-    margin-bottom: auto;
-    margin-left: auto;
-    margin-right: auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    translate: 0 -3rem;
 }
 
 .hero__subtitle {
     font-family: var(--font-sans);
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
-    font-weight: 400;
+    font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+    font-weight: 300;
     line-height: 1.5;
-    max-width: 500px;
-    margin: 0 0 var(--space-sm);
-    color: var(--color-text-light);
+    margin: 0;
+    color: #4A453F;
 }
 
 .hero__cta {
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-top: 2.25rem;
-    height: 44px;
-    padding: 0 1.25rem;
+    height: 52px;
+    padding: 0 1.75rem;
     background-color: var(--brand-blue);
     color: var(--color-text-light);
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.08em;
     line-height: 1;
+    text-transform: uppercase;
     border: 1.5px solid var(--brand-blue);
     border-radius: 3px;
     white-space: nowrap;
@@ -1139,13 +1185,13 @@ html[data-menu-open] .mobile-nav__cta {
 }
 
 .hero__title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 600;
-    line-height: 1.2;
+    font-family: var(--font-sans);
+    font-size: clamp(4.35rem, 5.5vw, 5.96rem);
+    font-weight: 500;
+    line-height: 1.05;
     letter-spacing: -0.02em;
-    margin-top: -80px;
-    margin-bottom: 1rem;
+    margin: 0 0 1rem;
+    color: #FEFFFA;
 }
 
 .hero__stat {
@@ -1192,16 +1238,20 @@ html[data-menu-open] .mobile-nav__cta {
 }
 
 /* Hero Responsive */
-@media (max-width: 768px) {
-    .hero {
-        padding-top: calc(var(--header-height) + var(--space-lg));
-        padding-bottom: calc(var(--space-lg) + 60px);
+@media (max-width: 760px) {
+    .hero__bg img {
+        object-position: 25% 85%;
     }
 
+    .hero__content {
+        top: 96px;
+        left: 24px;
+        right: 24px;
+        max-width: none;
+    }
 
     .hero__title {
         font-size: 2.25rem;
-        margin-top: -30px;
     }
 
     .hero__scroll {
@@ -1225,7 +1275,7 @@ html[data-menu-open] .mobile-nav__cta {
 }
 
 .services__header {
-    margin-bottom: 96px;
+    margin-bottom: var(--space-2xl);
 }
 
 .services__title {
@@ -1402,10 +1452,6 @@ html[data-menu-open] .mobile-nav__cta {
 @media (max-width: 767px) {
     .services {
         padding: 80px 0;
-    }
-
-    .services__header {
-        margin-bottom: 16px;
     }
 
     .services__title {
@@ -1617,10 +1663,6 @@ html[data-menu-open] .mobile-nav__cta {
 
 .work .section-label {
     color: rgba(254, 255, 250, 0.5);
-}
-
-.work .section-header {
-    margin-bottom: var(--space-xl);
 }
 
 .gallery {
