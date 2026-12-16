@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-NZ" data-type="service" data-radius="soft" data-buttons="solid" data-motion="true">
+<html lang="en-NZ" data-type="service" data-radius="soft" data-buttons="solid">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -16,7 +16,7 @@
     <a href="#main" class="skip-link">Skip to main content</a>
 
     <!-- Header -->
-    <header class="header" id="header">
+    <header class="header nav" id="header">
         <div class="header__inner">
             <a class="logo" href="#main">
                 <span class="logo__name">Lakeside</span>
@@ -65,72 +65,71 @@
 
     <!-- Hero -->
     <main id="main">
-        <div class="hero-frame">
-            <section class="hero hero--fullbleed" data-enter data-nav-bg="transparent" data-nav-theme="hero">
-                <div class="hero__bg">
-                    <img src="images/stockHero3.jpg"
-                         alt="Timber flooring installation in Taupo"
-                         width="6909" height="4606"
-                         fetchpriority="high">
-                </div>
-                <div class="hero__content">
-                    <h1 class="hero__title">
-                        <span class="hero__title-line"><span>Experience the Timeless</span></span>
-                        <span class="hero__title-line"><span>Elegance of Timber Floors</span></span>
-                    </h1>
-                    <a href="#work" class="hero__cta">Explore our work</a>
-                </div>
-            </section>
-        </div>
+        <section class="hero hero--fullbleed" data-enter data-nav-bg="transparent" data-nav-theme="hero">
+            <div class="hero__bg">
+                <img src="images/stockHero3-1600.jpg"
+                     srcset="images/stockHero3-1600.jpg 1600w, images/stockHero3-2560.jpg 2560w, images/stockHero3.jpg 6909w"
+                     sizes="100vw"
+                     alt="Timber flooring installation in Taupo"
+                     width="6909" height="4606"
+                     fetchpriority="high">
+            </div>
+            <div class="hero__content">
+                <h1 class="hero__title">
+                    <span class="hero__title-line"><span>Experience the Timeless</span></span>
+                    <span class="hero__title-line"><span>Elegance of Timber Floors</span></span>
+                </h1>
+                <a href="#work" class="hero__cta">Explore our work</a>
+            </div>
+        </section>
 
         <!-- Services -->
         <section class="services" id="services" data-nav-bg="var(--color-bg)" data-nav-theme="light">
-            <div class="container">
+            <div class="wrap">
                 <header class="services__header">
-                    <p class="services__handy-label">Our Services</p>
-                    <h2 class="services__title" data-reveal>Elevate your Taupō home with premium timber flooring</h2>
+                    <p class="services__handy-label services__eyebrow">Our Services</p>
+                    <h2 class="services__title">Elevate your Taupō home with premium timber flooring</h2>
                 </header>
 
                 <div class="services__carousel">
                     <ol class="services__steps">
-                        <li class="services__step" data-stagger>
-                            <span class="services__step-num">1</span>
-                            <h3 class="services__step-title">Uplift</h3>
+                        <li class="services__step">
+                            <figure class="services__step-media">
+                                <img src="images/20260218_134950.jpg" alt="Old floor being uplifted" loading="lazy" width="1600" height="1200">
+                            </figure>
+                            <span class="services__step-num">01</span>
+                            <h3 class="services__step-title">Uplifting old floors</h3>
                             <p class="services__step-desc">Careful removal and disposal of old flooring, preparing your space for what comes next.</p>
                             <p class="services__step-outcome">A clean, clear space, ready for prep.</p>
                         </li>
-                        <li class="services__step" data-stagger>
-                            <span class="services__step-num">2</span>
-                            <h3 class="services__step-title">Preparation</h3>
+                        <li class="services__step">
+                            <figure class="services__step-media">
+                                <img src="images/woodProcess.png" alt="Subfloor being prepared" loading="lazy" width="1600" height="1200">
+                            </figure>
+                            <span class="services__step-num">02</span>
+                            <h3 class="services__step-title">Floor preparation</h3>
                             <p class="services__step-desc">Subfloor levelling, moisture testing, and underlay installation for a perfect foundation.</p>
                             <p class="services__step-outcome">A level, dry, moisture-tested base.</p>
                         </li>
-                        <li class="services__step" data-stagger>
-                            <span class="services__step-num">3</span>
-                            <h3 class="services__step-title">Installation</h3>
+                        <li class="services__step">
+                            <figure class="services__step-media">
+                                <img src="images/antFloor.jpg" alt="Timber boards being installed" loading="lazy" width="1600" height="1200">
+                            </figure>
+                            <span class="services__step-num">03</span>
+                            <h3 class="services__step-title">Timber installation</h3>
                             <p class="services__step-desc">Solid timber, engineered boards, and parquet patterns — laid by hand with precision.</p>
                             <p class="services__step-outcome">A floor laid tight, square and true.</p>
                         </li>
-                        <li class="services__step" data-stagger>
-                            <span class="services__step-num">4</span>
-                            <h3 class="services__step-title">Aftercare</h3>
+                        <li class="services__step">
+                            <figure class="services__step-media">
+                                <img src="images/20260501_074219.jpg" alt="Finished timber floor" loading="lazy" width="1600" height="1200">
+                            </figure>
+                            <span class="services__step-num">04</span>
+                            <h3 class="services__step-title">Floor maintenance</h3>
                             <p class="services__step-desc">Sanding, recoating, and repairs to keep your floors looking their best for years to come.</p>
                             <p class="services__step-outcome">Floors that keep looking their best for decades.</p>
                         </li>
                     </ol>
-                    <div class="services__nav" aria-label="Process navigation">
-                        <button type="button" class="services__arrow" data-dir="-1" aria-label="Previous step" disabled>
-                            <svg width="18" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
-                                <path d="M19 7H2m0 0l6-6M2 7l6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                        <span class="services__counter" aria-live="polite"><span data-current>1</span> / 4</span>
-                        <button type="button" class="services__arrow" data-dir="1" aria-label="Next step">
-                            <svg width="18" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
-                                <path d="M1 7h17m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                    </div>
                 </div>
 
                 <div class="services__handy">
@@ -162,37 +161,67 @@
 
         <!-- Work / Gallery -->
         <section class="work" id="work" data-nav-bg="var(--color-bg-dark)" data-nav-theme="dark">
-            <div class="container">
+            <div class="wrap">
                 <header class="section-header">
-                    <h2 class="section-title" data-reveal>Projects</h2>
+                    <h2 class="section-title">Recent timber floor projects</h2>
                 </header>
             </div>
 
             <div class="gallery">
                 <figure class="gallery__item gallery__item--featured" tabindex="0" role="button">
-                    <img src="images/mountainback.jpeg" alt="Timber flooring project with mountain view in Taupō" loading="lazy">
+                    <img src="images/mountainback.jpeg"
+                         srcset="images/mountainback-1200.jpeg 1200w, images/mountainback.jpeg 1400w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber flooring project with mountain view in Taupō" width="1400" height="2880" loading="lazy">
                 </figure>
                 <figure class="gallery__item gallery__item--zoom" tabindex="0" role="button">
-                    <img src="images/20260218_135023.jpg" alt="Timber flooring project in Taupō" loading="lazy">
+                    <img src="images/20260218_135023.jpg"
+                         srcset="images/20260218_135023-1200.jpg 1200w, images/20260218_135023.jpg 4000w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber flooring project in Taupō" width="4000" height="3000" loading="lazy">
                 </figure>
                 <figure class="gallery__item gallery__item--featured" tabindex="0" role="button">
-                    <img src="images/hallway.jpeg" alt="Timber hallway flooring project in Taupō" loading="lazy">
+                    <img src="images/hallway.jpeg"
+                         srcset="images/hallway-1200.jpeg 1200w, images/hallway.jpeg 1400w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber hallway flooring project in Taupō" width="1400" height="2880" loading="lazy">
                 </figure>
                 <figure class="gallery__item" tabindex="0" role="button">
-                    <img src="images/kitchen.jpeg" alt="Timber kitchen flooring project in Taupō" loading="lazy">
+                    <img src="images/kitchen.jpeg"
+                         srcset="images/kitchen-1200.jpeg 1200w, images/kitchen.jpeg 2880w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber kitchen flooring project in Taupō" width="2880" height="1400" loading="lazy">
                 </figure>
                 <figure class="gallery__item" tabindex="0" role="button">
-                    <img src="images/20260218_135007.jpg" alt="Timber flooring project in Taupō" loading="lazy">
+                    <img src="images/20260218_135007.jpg"
+                         srcset="images/20260218_135007-1200.jpg 1200w, images/20260218_135007.jpg 4000w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber flooring project in Taupō" width="4000" height="3000" loading="lazy">
                 </figure>
                 <figure class="gallery__item gallery__item--off" aria-hidden="true">
-                    <img src="images/20260218_135052.jpg" alt="Timber flooring project in Taupō" loading="lazy">
+                    <img src="images/20260218_135052.jpg"
+                         srcset="images/20260218_135052-1200.jpg 1200w, images/20260218_135052.jpg 4000w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber flooring project in Taupō" width="4000" height="3000" loading="lazy">
                 </figure>
                 <figure class="gallery__item gallery__item--off" aria-hidden="true">
-                    <img src="images/Messenger_creation_9C483E83-01CE-43A4-A429-5B72AC3857D2.jpeg" alt="Timber flooring project in Taupō" loading="lazy">
+                    <img src="images/Messenger_creation_9C483E83-01CE-43A4-A429-5B72AC3857D2.jpeg"
+                         srcset="images/Messenger_creation_9C483E83-01CE-43A4-A429-5B72AC3857D2-1200.jpeg 1200w, images/Messenger_creation_9C483E83-01CE-43A4-A429-5B72AC3857D2.jpeg 2880w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber flooring project in Taupō" width="2880" height="1400" loading="lazy">
                 </figure>
                 <figure class="gallery__item gallery__item--off" aria-hidden="true">
-                    <img src="images/Messenger_creation_E9899D10-294D-4A06-A48E-052040F0E4C3.jpeg" alt="Timber flooring project in Taupō" loading="lazy">
+                    <img src="images/Messenger_creation_E9899D10-294D-4A06-A48E-052040F0E4C3.jpeg"
+                         srcset="images/Messenger_creation_E9899D10-294D-4A06-A48E-052040F0E4C3-1200.jpeg 1200w, images/Messenger_creation_E9899D10-294D-4A06-A48E-052040F0E4C3.jpeg 1400w"
+                         sizes="(max-width: 768px) 100vw, 33vw"
+                         alt="Timber flooring project in Taupō" width="1400" height="2880" loading="lazy">
                 </figure>
+            </div>
+
+            <div class="wrap">
+                <div class="work__cta">
+                    <a href="#contact" class="btn btn--primary">Get a free quote</a>
+                </div>
             </div>
         </section>
 
@@ -200,7 +229,7 @@
         <section class="about" id="about" data-nav-bg="var(--color-bg)" data-nav-theme="light">
             <div class="about__inner">
                 <div class="about__content">
-                    <h2 class="section-title" data-reveal>From Antarctica to Taupō</h2>
+                    <h2 class="section-title">From Antarctica to Taupō</h2>
                     <div class="about__stat">
                         <span class="about__stat-num">10+</span>
                         <span class="about__stat-label">years in the construction industry</span>
@@ -233,13 +262,11 @@
             </div>
         </section>
 
-        </main>
-
     <!-- Contact -->
     <section class="contact" id="contact" style="background-image: url('images/footerImage.jpg'); background-position: center bottom;" data-nav-bg="var(--brand-blue)" data-nav-theme="dark">
-        <div class="container contact__inner">
+        <div class="wrap contact__inner">
             <div class="contact__content">
-                <h2 class="contact__headline" data-reveal>Planning a build or renovation in Taupō?</h2>
+                <h2 class="contact__headline">Planning a build or renovation in Taupō?</h2>
                 <p class="contact__body">Let&rsquo;s talk through your plans,<br>get you a clear quote and<br>lay floors that last a lifetime.</p>
                 <div class="contact__action">
                     <a href="#contact" class="contact__cta contact__cta--desktop">
@@ -258,10 +285,11 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="footer" data-nav-bg="var(--color-bg-dark)" data-nav-theme="dark">
-        <div class="container">
+    <footer class="footer closing" data-nav-bg="var(--color-bg-dark)" data-nav-theme="dark">
+        <div class="wrap">
             <div class="footer__inner">
                 <div class="footer__col footer__brand">
                     <a class="logo" href="#main">
@@ -335,9 +363,10 @@
     </footer>
 
     <!-- Mobile Fixed CTA -->
-    <div class="mobile-cta">
+    <nav class="mobile-cta actionbar" aria-label="Quick actions">
         <a href="tel:+642102307394" class="btn btn--primary">Call</a>
-    </div>
+        <a href="sms:+642102307394?&body=Hi%20Bailey%2C%20I%27m%20after%20a%20quote%20for%20timber%20flooring%20in%20" class="btn btn--secondary">Text</a>
+    </nav>
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -586,138 +615,6 @@
         lightboxImg.addEventListener('dragstart', (e) => e.preventDefault());
     })();
 
-    // Staggered reveal (service cards)
-    (function() {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const targets = document.querySelectorAll('[data-stagger]');
-        if (!targets.length) return;
-
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            targets.forEach(el => el.classList.add('is-visible'));
-            return;
-        }
-
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const siblings = entry.target.parentElement.querySelectorAll('[data-stagger]');
-                    siblings.forEach((el, i) => {
-                        el.style.transitionDelay = (i * 90) + 'ms';
-                        el.classList.add('is-visible');
-                    });
-                    siblings.forEach(el => obs.unobserve(el));
-                }
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-
-        targets.forEach(el => observer.observe(el));
-    })();
-
-    // Services carousel (mobile)
-    (function() {
-        const carousel = document.querySelector('.services__carousel');
-        if (!carousel) return;
-        const track = carousel.querySelector('.services__steps');
-        const arrows = Array.from(carousel.querySelectorAll('.services__arrow'));
-        const counterEl = carousel.querySelector('.services__counter');
-        const counter = carousel.querySelector('[data-current]');
-        const steps = Array.from(track.querySelectorAll('.services__step'));
-        if (!track || !arrows.length || !steps.length) return;
-
-        const mq = window.matchMedia('(max-width: 767px)');
-        const SWIPE_THRESHOLD = 20;
-        let currentIndex = 0;
-        let lastRenderedIndex = -1;
-        let startX = 0;
-        let startY = 0;
-        let dragging = false;
-        let axisLocked = null;
-        let flipTimer = 0;
-
-        function offsetFor(i) {
-            const base = steps[0].offsetLeft;
-            return -(steps[i].offsetLeft - base);
-        }
-
-        function render() {
-            const indexChanged = currentIndex !== lastRenderedIndex;
-            track.style.transform = 'translate3d(' + offsetFor(currentIndex) + 'px, 0, 0)';
-            steps.forEach((step, i) => step.classList.toggle('is-active', i === currentIndex));
-            arrows.forEach(btn => {
-                const dir = Number(btn.dataset.dir);
-                const next = currentIndex + dir;
-                btn.disabled = next < 0 || next >= steps.length;
-            });
-            if (counter) {
-                if (indexChanged && lastRenderedIndex !== -1 && counterEl) {
-                    clearTimeout(flipTimer);
-                    counterEl.classList.add('is-flipping');
-                    flipTimer = setTimeout(() => {
-                        counter.textContent = String(currentIndex + 1);
-                        counterEl.classList.remove('is-flipping');
-                    }, 180);
-                } else {
-                    counter.textContent = String(currentIndex + 1);
-                }
-            }
-            lastRenderedIndex = currentIndex;
-        }
-
-        function goTo(i) {
-            currentIndex = Math.max(0, Math.min(steps.length - 1, i));
-            render();
-        }
-
-        function onTouchStart(e) {
-            if (!mq.matches) return;
-            const t = e.touches ? e.touches[0] : e;
-            startX = t.clientX;
-            startY = t.clientY;
-            dragging = true;
-            axisLocked = null;
-        }
-
-        function onTouchMove(e) {
-            if (!dragging) return;
-            const t = e.touches ? e.touches[0] : e;
-            const dx = t.clientX - startX;
-            const dy = t.clientY - startY;
-            if (axisLocked === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-                axisLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-            }
-            if (axisLocked === 'x' && e.cancelable) e.preventDefault();
-        }
-
-        function onTouchEnd(e) {
-            if (!dragging) return;
-            dragging = false;
-            if (axisLocked !== 'x') return;
-            const t = e.changedTouches ? e.changedTouches[0] : e;
-            const dx = t.clientX - startX;
-            if (Math.abs(dx) < SWIPE_THRESHOLD) return;
-            goTo(currentIndex + (dx < 0 ? 1 : -1));
-        }
-
-        function onResize() {
-            if (mq.matches) render();
-            else track.style.transform = '';
-        }
-
-        arrows.forEach(btn => btn.addEventListener('click', () => {
-            if (!mq.matches) return;
-            goTo(currentIndex + Number(btn.dataset.dir));
-        }));
-
-        track.addEventListener('touchstart', onTouchStart, { passive: true });
-        track.addEventListener('touchmove', onTouchMove, { passive: false });
-        track.addEventListener('touchend', onTouchEnd);
-        track.addEventListener('touchcancel', onTouchEnd);
-
-        window.addEventListener('resize', onResize);
-        mq.addEventListener('change', onResize);
-        onResize();
-    })();
-
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
@@ -733,6 +630,5 @@
     });
     </script>
     <script src="js/menu.js" defer></script>
-    <script src="js/reveal.js" defer></script>
 </body>
 </html>
